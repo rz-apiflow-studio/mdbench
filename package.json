@@ -1,0 +1,26 @@
+{
+  "name": "mdbench",
+  "version": "1.0.0",
+  "description": "Open-source benchmark measuring Web-to-Markdown reliability, Garbage Token Tax (o200k_base), GFM table/code fidelity, and true total LLM pipeline cost across 9 AI web scraping APIs & DIY extractors.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://mdbench.continuumspec.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rz-apiflow-studio/mdbench.git"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bench:diy": "node src/run_bench.mjs --round=local_diy --providers=raw_http_turndown,local_readability",
+    "bench:all": "node src/run_bench.mjs --round=live",
+    "build:site": "node src/verify_site.mjs"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.5.0",
+    "js-tiktoken": "^1.0.19",
+    "jsdom": "^25.0.1",
+    "puppeteer-core": "^23.11.1",
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2"
+  }
+}

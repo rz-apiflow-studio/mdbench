@@ -1,0 +1,4447 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-19T02:22:05.597Z",
+  "siteUrl": "https://mdbench.continuumspec.com",
+  "repoUrl": "https://github.com/rz-apiflow-studio/mdbench",
+  "rounds": 2,
+  "urlsPerRound": 28,
+  "totalScrapes": 504,
+  "tokenizer": "o200k_base",
+  "defaultLlmInputUsdPer1M": 2.5,
+  "commercialSpreads": {
+    "passSpread": 21.4,
+    "noiseSpread": 36,
+    "apiRatio": 5.84,
+    "totalRatio": 1.71
+  },
+  "repeatabilityStability": {
+    "maxPassJitterPp": 7.1,
+    "maxNoiseJitterPp": 1.6
+  },
+  "categories": [
+    {
+      "id": "all",
+      "label": "All Pages",
+      "count": 28
+    },
+    {
+      "id": "js_docs",
+      "label": "JS Docs",
+      "count": 7
+    },
+    {
+      "id": "pricing_tables",
+      "label": "SaaS Pricing",
+      "count": 7
+    },
+    {
+      "id": "tech_blogs_longform",
+      "label": "Tech Blogs",
+      "count": 4
+    },
+    {
+      "id": "catalog_packages",
+      "label": "Packages & Repos",
+      "count": 6
+    },
+    {
+      "id": "open_structured_ref",
+      "label": "Reference Specs",
+      "count": 3
+    },
+    {
+      "id": "js_spa_open",
+      "label": "JS-Only SPA",
+      "count": 1
+    }
+  ],
+  "providers": [
+    {
+      "key": "firecrawl",
+      "name": "Firecrawl (/v2/scrape Markdown)",
+      "pricingModel": "1 cr/page (Hobby $19/5k=$3.80/1k | Standard $99/100k=$0.99/1k)",
+      "r1PassPct": 100,
+      "r2PassPct": 100,
+      "avgPassPct": 100,
+      "passDeltaPp": 0,
+      "avgRecallPct": 96.3,
+      "avgTokens": 7672,
+      "tokDeltaPct": 0,
+      "avgRatioVsMain": 1.6,
+      "avgUrlNoisePct": 21.7,
+      "r1NoiseTaxPct": 37.4,
+      "r2NoiseTaxPct": 37.4,
+      "avgNoiseTaxPct": 37.4,
+      "noiseDeltaPp": 0,
+      "avgTablePct": 84.6,
+      "avgCodePct": 93.3,
+      "avgP50Ms": 1463,
+      "avgP95Ms": 2312,
+      "avgApiCost1k": 3.8,
+      "avgLlmCost1k": 19.18,
+      "avgTotalCost1k": 22.98,
+      "tier": "commercial",
+      "shortName": "Firecrawl v2",
+      "badge": "100% Reliability · #1 Code",
+      "url": "https://www.firecrawl.dev/?utm_source=mdbench&utm_medium=benchmark",
+      "entryCostPer1k": 3.8,
+      "scaleCostPer1k": 0.99,
+      "pricingNote": "1 cr/pg · Hobby $19/5k ($3.80/1k) · Standard $99/100k ($0.99/1k)",
+      "notes": "Only provider hitting 100% (56/56) across both rounds. #1 fenced code preservation (93.3%). Saves $10.50/1k total pipeline vs Jina Reader."
+    },
+    {
+      "key": "scrapingbee_md",
+      "name": "ScrapingBee (JS Render + Markdown)",
+      "pricingModel": "5 cr/page w/ render_js (Hobby $19/75k=$1.27/1k | Freelance $49/250k=$0.98/1k)",
+      "r1PassPct": 96.4,
+      "r2PassPct": 96.4,
+      "avgPassPct": 96.4,
+      "passDeltaPp": 0,
+      "avgRecallPct": 93.2,
+      "avgTokens": 9983,
+      "tokDeltaPct": 0.7,
+      "avgRatioVsMain": 1.82,
+      "avgUrlNoisePct": 9.7,
+      "r1NoiseTaxPct": 47.7,
+      "r2NoiseTaxPct": 48.3,
+      "avgNoiseTaxPct": 48,
+      "noiseDeltaPp": 0.6,
+      "avgTablePct": 83.3,
+      "avgCodePct": 90,
+      "avgP50Ms": 2468,
+      "avgP95Ms": 5161,
+      "avgApiCost1k": 1.317,
+      "avgLlmCost1k": 24.96,
+      "avgTotalCost1k": 26.27,
+      "tier": "commercial",
+      "shortName": "ScrapingBee",
+      "badge": "#2 Reliability (96.4%)",
+      "url": "https://www.scrapingbee.com/?utm_source=mdbench&utm_medium=benchmark",
+      "entryCostPer1k": 1.27,
+      "scaleCostPer1k": 0.98,
+      "pricingNote": "5 cr/pg w/ JS · Hobby $19/75k ($1.27/1k) · Freelance $49/250k ($0.98/1k)",
+      "notes": "96.4% pass rate & 93.2% recall across 56 scrapes, strong table/code fidelity, moderate 48% noise tax."
+    },
+    {
+      "key": "jina_reader",
+      "name": "Jina Reader (r.jina.ai)",
+      "pricingModel": "$0.05 / 1M output tokens (token-metered)",
+      "r1PassPct": 85.7,
+      "r2PassPct": 89.3,
+      "avgPassPct": 87.5,
+      "passDeltaPp": 3.6,
+      "avgRecallPct": 85,
+      "avgTokens": 13129,
+      "tokDeltaPct": 4.1,
+      "avgRatioVsMain": 2.73,
+      "avgUrlNoisePct": 35,
+      "r1NoiseTaxPct": 62.6,
+      "r2NoiseTaxPct": 63.6,
+      "avgNoiseTaxPct": 63.1,
+      "noiseDeltaPp": 1,
+      "avgTablePct": 89.5,
+      "avgCodePct": 40.7,
+      "avgP50Ms": 1569,
+      "avgP95Ms": 7047,
+      "avgApiCost1k": 0.659,
+      "avgLlmCost1k": 32.82,
+      "avgTotalCost1k": 33.48,
+      "tier": "commercial",
+      "shortName": "Jina Reader",
+      "badge": "#1 Raw API Price · #1 Tables",
+      "url": "https://jina.ai/reader/?utm_source=mdbench&utm_medium=benchmark",
+      "entryCostPer1k": 0.66,
+      "scaleCostPer1k": 0.59,
+      "pricingNote": "$0.05/1M output tokens (token-metered)",
+      "notes": "Cheapest raw API ($0.66/1k) and #1 GFM tables (89.5%), but 63.1% Garbage Token Tax (35% raw URL overhead) inflates downstream LLM bills to $32.82/1k. 403 on arXiv & HuggingFace."
+    },
+    {
+      "key": "tavily_extract",
+      "name": "Tavily Extract API (Basic Markdown)",
+      "pricingModel": "1 cr / 5 URLs ($0.008/cr PAYG = $1.60/1k | Project $1.50/1k)",
+      "r1PassPct": 85.7,
+      "r2PassPct": 85.7,
+      "avgPassPct": 85.7,
+      "passDeltaPp": 0,
+      "avgRecallPct": 80,
+      "avgTokens": 7280,
+      "tokDeltaPct": 0,
+      "avgRatioVsMain": 1.26,
+      "avgUrlNoisePct": 11.6,
+      "r1NoiseTaxPct": 27.1,
+      "r2NoiseTaxPct": 27.1,
+      "avgNoiseTaxPct": 27.1,
+      "noiseDeltaPp": 0,
+      "avgTablePct": 72.7,
+      "avgCodePct": 61.5,
+      "avgP50Ms": 481,
+      "avgP95Ms": 1321,
+      "avgApiCost1k": 1.867,
+      "avgLlmCost1k": 18.2,
+      "avgTotalCost1k": 20.07,
+      "tier": "commercial",
+      "shortName": "Tavily Extract",
+      "badge": "#1 Fastest (481ms) · #1 Cleanest",
+      "url": "https://tavily.com/?utm_source=mdbench&utm_medium=benchmark",
+      "entryCostPer1k": 1.6,
+      "scaleCostPer1k": 1,
+      "pricingNote": "1 cr / 5 URLs ($0.008/cr PAYG = $1.60/1k)",
+      "notes": "Fastest P50 latency (481ms) and lowest commercial noise tax (27.1%). Watch for silent HTTP 200 empty stubs on JS-only SPAs & React docs."
+    },
+    {
+      "key": "apify_wcc",
+      "name": "Apify Website Content Crawler (Adaptive)",
+      "pricingModel": "Metered real run usageTotalUsd (Starter $19/mo+)",
+      "r1PassPct": 78.6,
+      "r2PassPct": 85.7,
+      "avgPassPct": 82.2,
+      "passDeltaPp": 7.1,
+      "avgRecallPct": 74.7,
+      "avgTokens": 6289,
+      "tokDeltaPct": 4.4,
+      "avgRatioVsMain": 1.36,
+      "avgUrlNoisePct": 18.9,
+      "r1NoiseTaxPct": 29.9,
+      "r2NoiseTaxPct": 31.5,
+      "avgNoiseTaxPct": 30.7,
+      "noiseDeltaPp": 1.6,
+      "avgTablePct": 61.8,
+      "avgCodePct": 48.1,
+      "avgP50Ms": 8607,
+      "avgP95Ms": 8607,
+      "avgApiCost1k": 3.846,
+      "avgLlmCost1k": 15.73,
+      "avgTotalCost1k": 19.57,
+      "tier": "commercial",
+      "shortName": "Apify Crawler",
+      "badge": "#1 Lowest Total Cost ($19.57)",
+      "url": "https://apify.com/apify/website-content-crawler?utm_source=mdbench&utm_medium=benchmark",
+      "entryCostPer1k": 3.16,
+      "scaleCostPer1k": 2.18,
+      "pricingNote": "Measured real compute usageTotalUsd ($2.18-$5.51/1k across rounds)",
+      "notes": "Lowest total commercial pipeline cost ($19.57/1k) and very clean output (30.7% noise), but slowest P50 (8.6s) and strips some SaaS pricing cards."
+    },
+    {
+      "key": "zenrows_md",
+      "name": "ZenRows (JS Render + Markdown)",
+      "pricingModel": "5 cr/page w/ js_render (Build $16/45k=$1.78/1k | Launch $58/250k=$1.16/1k)",
+      "r1PassPct": 78.6,
+      "r2PassPct": 78.6,
+      "avgPassPct": 78.6,
+      "passDeltaPp": 0,
+      "avgRecallPct": 77.1,
+      "avgTokens": 12367,
+      "tokDeltaPct": 0.9,
+      "avgRatioVsMain": 2.46,
+      "avgUrlNoisePct": 32.5,
+      "r1NoiseTaxPct": 57.8,
+      "r2NoiseTaxPct": 57.2,
+      "avgNoiseTaxPct": 57.5,
+      "noiseDeltaPp": 0.6,
+      "avgTablePct": 0,
+      "avgCodePct": 83.3,
+      "avgP50Ms": 4840,
+      "avgP95Ms": 12307,
+      "avgApiCost1k": 2.265,
+      "avgLlmCost1k": 30.91,
+      "avgTotalCost1k": 33.19,
+      "tier": "commercial",
+      "shortName": "ZenRows",
+      "badge": "0% GFM Tables · REQS001 Blocks",
+      "url": "https://www.zenrows.com/?utm_source=mdbench&utm_medium=benchmark",
+      "entryCostPer1k": 1.78,
+      "scaleCostPer1k": 1.16,
+      "pricingNote": "5 cr/pg w/ JS · Build $16/45k ($1.78/1k) · Launch $58/250k ($1.16/1k)",
+      "notes": "Flattens 100% of HTML tables (0% GFM pipe tables), 57.5% noise tax ($33.19/1k total), and returns HTTP 400 REQS001 blocking Cloudflare Docs & toscrape.com."
+    },
+    {
+      "key": "local_chrome_readability",
+      "name": "Headless Chrome + Readability (DIY Browser)",
+      "pricingModel": "Self-hosted infra (~$0.30/1k compute est.)",
+      "r1PassPct": 89.3,
+      "r2PassPct": 89.3,
+      "avgPassPct": 89.3,
+      "passDeltaPp": 0,
+      "avgRecallPct": 74.1,
+      "avgTokens": 5504,
+      "tokDeltaPct": 0,
+      "avgRatioVsMain": 1.31,
+      "avgUrlNoisePct": 14.3,
+      "r1NoiseTaxPct": 25.3,
+      "r2NoiseTaxPct": 25.3,
+      "avgNoiseTaxPct": 25.3,
+      "noiseDeltaPp": 0,
+      "avgTablePct": 58.3,
+      "avgCodePct": 42.9,
+      "avgP50Ms": 3206,
+      "avgP95Ms": 4462,
+      "avgApiCost1k": 0.336,
+      "avgLlmCost1k": 13.76,
+      "avgTotalCost1k": 14.1,
+      "tier": "diy",
+      "shortName": "Chrome + Readability",
+      "badge": "DIY Headless Baseline",
+      "url": "https://github.com/rz-apiflow-studio/mdbench",
+      "entryCostPer1k": 0.3,
+      "scaleCostPer1k": 0.25,
+      "pricingNote": "Self-hosted Puppeteer + @mozilla/readability (~$0.30/1k est. infra)",
+      "notes": "Cleanest overall tokens (25.3% noise), but breaks 42% of tables & 57% of code blocks and strips SaaS pricing cards."
+    },
+    {
+      "key": "local_readability",
+      "name": "HTTP + Mozilla Readability (DIY OSS)",
+      "pricingModel": "Self-hosted $0 API",
+      "r1PassPct": 82.1,
+      "r2PassPct": 82.1,
+      "avgPassPct": 82.1,
+      "passDeltaPp": 0,
+      "avgRecallPct": 67.9,
+      "avgTokens": 6107,
+      "tokDeltaPct": 0,
+      "avgRatioVsMain": 1.33,
+      "avgUrlNoisePct": 14.1,
+      "r1NoiseTaxPct": 28.3,
+      "r2NoiseTaxPct": 28.3,
+      "avgNoiseTaxPct": 28.3,
+      "noiseDeltaPp": 0,
+      "avgTablePct": 54.5,
+      "avgCodePct": 50,
+      "avgP50Ms": 654,
+      "avgP95Ms": 1629,
+      "avgApiCost1k": 0,
+      "avgLlmCost1k": 15.27,
+      "avgTotalCost1k": 15.27,
+      "tier": "diy",
+      "shortName": "HTTP + Readability",
+      "badge": "DIY Static OSS Baseline",
+      "url": "https://github.com/rz-apiflow-studio/mdbench",
+      "entryCostPer1k": 0,
+      "scaleCostPer1k": 0,
+      "pricingNote": "Self-hosted fetch() + JSDOM + @mozilla/readability ($0 API)",
+      "notes": "Fast & $0 API, fails 100% of JS-rendered SPAs and drops modern SaaS pricing cards."
+    },
+    {
+      "key": "raw_http_turndown",
+      "name": "Raw HTTP + Turndown (DIY Naive)",
+      "pricingModel": "Self-hosted $0 API",
+      "r1PassPct": 92.9,
+      "r2PassPct": 92.9,
+      "avgPassPct": 92.9,
+      "passDeltaPp": 0,
+      "avgRecallPct": 91.1,
+      "avgTokens": 13107,
+      "tokDeltaPct": 0.1,
+      "avgRatioVsMain": 2.54,
+      "avgUrlNoisePct": 10.1,
+      "r1NoiseTaxPct": 59.9,
+      "r2NoiseTaxPct": 59.9,
+      "avgNoiseTaxPct": 59.9,
+      "noiseDeltaPp": 0,
+      "avgTablePct": 75,
+      "avgCodePct": 60,
+      "avgP50Ms": 735,
+      "avgP95Ms": 1571,
+      "avgApiCost1k": 0,
+      "avgLlmCost1k": 32.77,
+      "avgTotalCost1k": 32.77,
+      "tier": "diy",
+      "shortName": "Raw HTTP + Turndown",
+      "badge": "DIY Naive Baseline",
+      "url": "https://github.com/rz-apiflow-studio/mdbench",
+      "entryCostPer1k": 0,
+      "scaleCostPer1k": 0,
+      "pricingNote": "Self-hosted fetch() + Turndown GFM ($0 API)",
+      "notes": "Naive baseline showing raw HTML-to-Markdown bloat (59.9% noise, 13,107 avg tokens = $32.77/1k in LLM input fees)."
+    }
+  ],
+  "urls": [
+    {
+      "id": "doc_react_useeffect",
+      "category": "js_docs",
+      "url": "https://react.dev/reference/react/useEffect",
+      "title": "useEffect – React",
+      "exactMainTokens": 8209,
+      "tableCount": 0,
+      "codeCount": 157,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 10397,
+          "avgNoiseTaxPct": 21,
+          "avgUrlNoisePct": 17.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1801,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 13725,
+          "avgNoiseTaxPct": 40.2,
+          "avgUrlNoisePct": 3.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3416,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 16140,
+          "avgNoiseTaxPct": 49.1,
+          "avgUrlNoisePct": 26.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2376,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "tavily_extract": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 15,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 20,
+          "avgLatencyMs": 705,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 11314,
+          "avgNoiseTaxPct": 27.4,
+          "avgUrlNoisePct": 17.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 16051,
+          "avgNoiseTaxPct": 48.9,
+          "avgUrlNoisePct": 24.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 9951,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 10888,
+          "avgNoiseTaxPct": 24.6,
+          "avgUrlNoisePct": 9.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3450,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 10888,
+          "avgNoiseTaxPct": 24.6,
+          "avgUrlNoisePct": 9.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 654,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 15664,
+          "avgNoiseTaxPct": 47.6,
+          "avgUrlNoisePct": 3.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 637,
+          "tableOk": null,
+          "codeOk": true
+        }
+      }
+    },
+    {
+      "id": "doc_nextjs_routes",
+      "category": "js_docs",
+      "url": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+      "title": "route.js",
+      "exactMainTokens": 2911,
+      "tableCount": 3,
+      "codeCount": 138,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4461,
+          "avgNoiseTaxPct": 34.7,
+          "avgUrlNoisePct": 26.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1523,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 5525,
+          "avgNoiseTaxPct": 47.3,
+          "avgUrlNoisePct": 3.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3582,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7876,
+          "avgNoiseTaxPct": 63,
+          "avgUrlNoisePct": 40.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4412,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4890,
+          "avgNoiseTaxPct": 40.5,
+          "avgUrlNoisePct": 3.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 429,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2511,
+          "avgNoiseTaxPct": 38.2,
+          "avgUrlNoisePct": 38.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7162,
+          "avgNoiseTaxPct": 59.4,
+          "avgUrlNoisePct": 37.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 7092,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2197,
+          "avgNoiseTaxPct": 25.7,
+          "avgUrlNoisePct": 25.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2872,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2197,
+          "avgNoiseTaxPct": 25.7,
+          "avgUrlNoisePct": 25.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1090,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6840,
+          "avgNoiseTaxPct": 57.4,
+          "avgUrlNoisePct": 9.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1178,
+          "tableOk": true,
+          "codeOk": true
+        }
+      }
+    },
+    {
+      "id": "doc_cf_workers_fetch",
+      "category": "js_docs",
+      "url": "https://developers.cloudflare.com/workers/runtime-apis/fetch/",
+      "title": "Fetch · Cloudflare Workers docs",
+      "exactMainTokens": 1741,
+      "tableCount": 0,
+      "codeCount": 93,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2475,
+          "avgNoiseTaxPct": 29.7,
+          "avgUrlNoisePct": 19.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1412,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 10953,
+          "avgNoiseTaxPct": 84.1,
+          "avgUrlNoisePct": 2.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1888,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 14920,
+          "avgNoiseTaxPct": 88.3,
+          "avgUrlNoisePct": 55.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1762,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1598,
+          "avgNoiseTaxPct": 6.5,
+          "avgUrlNoisePct": 5.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 460,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2300,
+          "avgNoiseTaxPct": 24.3,
+          "avgUrlNoisePct": 20.8,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "zenrows_md": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            400,
+            400
+          ],
+          "avgTokens": 0,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 462,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2337,
+          "avgNoiseTaxPct": 25.5,
+          "avgUrlNoisePct": 20.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3032,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2479,
+          "avgNoiseTaxPct": 29.8,
+          "avgUrlNoisePct": 19.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 550,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 12361,
+          "avgNoiseTaxPct": 85.9,
+          "avgUrlNoisePct": 5.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 605,
+          "tableOk": null,
+          "codeOk": true
+        }
+      }
+    },
+    {
+      "id": "doc_tailwind_resp",
+      "category": "js_docs",
+      "url": "https://tailwindcss.com/docs/responsive-design",
+      "title": "Responsive design - Core concepts - Tailwind CSS",
+      "exactMainTokens": 2748,
+      "tableCount": 3,
+      "codeCount": 147,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4346,
+          "avgNoiseTaxPct": 36.8,
+          "avgUrlNoisePct": 19.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1432,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6175,
+          "avgNoiseTaxPct": 55.5,
+          "avgUrlNoisePct": 1.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1653,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8211,
+          "avgNoiseTaxPct": 66.5,
+          "avgUrlNoisePct": 36.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3152,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "tavily_extract": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2522,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 40,
+          "avgLatencyMs": 461,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "apify_wcc": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 81,
+          "avgNoiseTaxPct": 46.9,
+          "avgUrlNoisePct": 46.9,
+          "avgRecallPct": 20,
+          "avgLatencyMs": 8607,
+          "tableOk": false,
+          "codeOk": false
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7662,
+          "avgNoiseTaxPct": 64.1,
+          "avgUrlNoisePct": 37.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 6460,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3365,
+          "avgNoiseTaxPct": 18.3,
+          "avgUrlNoisePct": 2.9,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 3070,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3365,
+          "avgNoiseTaxPct": 18.3,
+          "avgUrlNoisePct": 2.9,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 460,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6714,
+          "avgNoiseTaxPct": 59.1,
+          "avgUrlNoisePct": 2.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 585,
+          "tableOk": true,
+          "codeOk": true
+        }
+      }
+    },
+    {
+      "id": "doc_mdn_fetch",
+      "category": "js_docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "title": "Using the Fetch API - Web APIs | MDN",
+      "exactMainTokens": 2831,
+      "tableCount": 0,
+      "codeCount": 151,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7906,
+          "avgNoiseTaxPct": 64.2,
+          "avgUrlNoisePct": 31.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1528,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6427,
+          "avgNoiseTaxPct": 54.7,
+          "avgUrlNoisePct": 7.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1906,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 9024,
+          "avgNoiseTaxPct": 68.6,
+          "avgUrlNoisePct": 47.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2757,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7258,
+          "avgNoiseTaxPct": 61,
+          "avgUrlNoisePct": 7.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 926,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6792,
+          "avgNoiseTaxPct": 58.3,
+          "avgUrlNoisePct": 26.3,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8555,
+          "avgNoiseTaxPct": 66.9,
+          "avgUrlNoisePct": 46.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4535,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4360,
+          "avgNoiseTaxPct": 35.1,
+          "avgUrlNoisePct": 28.2,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 2630,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6377,
+          "avgNoiseTaxPct": 55.6,
+          "avgUrlNoisePct": 21.2,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 364,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 9815,
+          "avgNoiseTaxPct": 71.2,
+          "avgUrlNoisePct": 7.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 442,
+          "tableOk": null,
+          "codeOk": true
+        }
+      }
+    },
+    {
+      "id": "doc_supabase_db",
+      "category": "js_docs",
+      "url": "https://supabase.com/docs/guides/database/overview",
+      "title": "Database | Supabase Docs",
+      "exactMainTokens": 439,
+      "tableCount": 0,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 847,
+          "avgNoiseTaxPct": 48.2,
+          "avgUrlNoisePct": 31.3,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 1342,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4030,
+          "avgNoiseTaxPct": 89.1,
+          "avgUrlNoisePct": 1.6,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 3699,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 5554,
+          "avgNoiseTaxPct": 92.1,
+          "avgUrlNoisePct": 55,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 2818,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 602,
+          "avgNoiseTaxPct": 27.1,
+          "avgUrlNoisePct": 9.6,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 423,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1278,
+          "avgNoiseTaxPct": 65,
+          "avgUrlNoisePct": 34.1,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4933,
+          "avgNoiseTaxPct": 91.1,
+          "avgUrlNoisePct": 54.7,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 7303,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 898,
+          "avgNoiseTaxPct": 51.1,
+          "avgUrlNoisePct": 25.7,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 2726,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 898,
+          "avgNoiseTaxPct": 51.1,
+          "avgUrlNoisePct": 25.7,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 469,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4986,
+          "avgNoiseTaxPct": 91.2,
+          "avgUrlNoisePct": 5.7,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 500,
+          "tableOk": null,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "doc_fastapi_first",
+      "category": "js_docs",
+      "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+      "title": "First Steps - FastAPI",
+      "exactMainTokens": 2396,
+      "tableCount": 0,
+      "codeCount": 114,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2822,
+          "avgNoiseTaxPct": 15.1,
+          "avgUrlNoisePct": 10.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1510,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 9134,
+          "avgNoiseTaxPct": 73.8,
+          "avgUrlNoisePct": 45.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4631,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 10278,
+          "avgNoiseTaxPct": 76.7,
+          "avgUrlNoisePct": 44.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3325,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 9964,
+          "avgNoiseTaxPct": 76,
+          "avgUrlNoisePct": 45.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 436,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3623,
+          "avgNoiseTaxPct": 33.9,
+          "avgUrlNoisePct": 22,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 9503,
+          "avgNoiseTaxPct": 74.8,
+          "avgUrlNoisePct": 47.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8463,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3326,
+          "avgNoiseTaxPct": 28,
+          "avgUrlNoisePct": 22.9,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 3395,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3837,
+          "avgNoiseTaxPct": 37.6,
+          "avgUrlNoisePct": 8.4,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 427,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8025,
+          "avgNoiseTaxPct": 70.1,
+          "avgUrlNoisePct": 6.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 461,
+          "tableOk": null,
+          "codeOk": false
+        }
+      }
+    },
+    {
+      "id": "price_vercel",
+      "category": "pricing_tables",
+      "url": "https://vercel.com/pricing",
+      "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+      "exactMainTokens": 3133,
+      "tableCount": 0,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4382,
+          "avgNoiseTaxPct": 28.5,
+          "avgUrlNoisePct": 13.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1587,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4319,
+          "avgNoiseTaxPct": 27.5,
+          "avgUrlNoisePct": 5.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3019,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6868,
+          "avgNoiseTaxPct": 54.3,
+          "avgUrlNoisePct": 28.1,
+          "avgRecallPct": 90,
+          "avgLatencyMs": 960,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3031,
+          "avgNoiseTaxPct": 14.3,
+          "avgUrlNoisePct": 14.3,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 758,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1538,
+          "avgNoiseTaxPct": 12.1,
+          "avgUrlNoisePct": 12.1,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6873,
+          "avgNoiseTaxPct": 54.4,
+          "avgUrlNoisePct": 27.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2945,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 781,
+          "avgNoiseTaxPct": 23.8,
+          "avgUrlNoisePct": 23.8,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 3247,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 781,
+          "avgNoiseTaxPct": 23.8,
+          "avgUrlNoisePct": 23.8,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 669,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6105,
+          "avgNoiseTaxPct": 48.6,
+          "avgUrlNoisePct": 6,
+          "avgRecallPct": 90,
+          "avgLatencyMs": 672,
+          "tableOk": null,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "price_supabase",
+      "category": "pricing_tables",
+      "url": "https://supabase.com/pricing",
+      "title": "Pricing & Fees | Supabase",
+      "exactMainTokens": 3926,
+      "tableCount": 13,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6689,
+          "avgNoiseTaxPct": 41.3,
+          "avgUrlNoisePct": 18.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1541,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7056,
+          "avgNoiseTaxPct": 44.4,
+          "avgUrlNoisePct": 6.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1828,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8426,
+          "avgNoiseTaxPct": 53.4,
+          "avgUrlNoisePct": 23.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1109,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4222,
+          "avgNoiseTaxPct": 7,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 741,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6331,
+          "avgNoiseTaxPct": 38,
+          "avgUrlNoisePct": 9.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7427,
+          "avgNoiseTaxPct": 47.2,
+          "avgUrlNoisePct": 26.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 10671,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1249,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 2243,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1249,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 323,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 11372,
+          "avgNoiseTaxPct": 65.5,
+          "avgUrlNoisePct": 5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 262,
+          "tableOk": true,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "price_linear",
+      "category": "pricing_tables",
+      "url": "https://linear.app/pricing",
+      "title": "Pricing – Linear",
+      "exactMainTokens": 707,
+      "tableCount": 0,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1349,
+          "avgNoiseTaxPct": 47.6,
+          "avgUrlNoisePct": 15.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1272,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1295,
+          "avgNoiseTaxPct": 45.4,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 50,
+          "avgLatencyMs": 3130,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2112,
+          "avgNoiseTaxPct": 66.5,
+          "avgUrlNoisePct": 25.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2172,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1035,
+          "avgNoiseTaxPct": 31.7,
+          "avgUrlNoisePct": 0.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 461,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1127,
+          "avgNoiseTaxPct": 31.8,
+          "avgUrlNoisePct": 7.8,
+          "avgRecallPct": 75,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2019,
+          "avgNoiseTaxPct": 65,
+          "avgUrlNoisePct": 26.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8220,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 202,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 50,
+          "avgLatencyMs": 4396,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 202,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 50,
+          "avgLatencyMs": 1583,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1833,
+          "avgNoiseTaxPct": 61.4,
+          "avgUrlNoisePct": 1.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1114,
+          "tableOk": null,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "price_cf_workers",
+      "category": "pricing_tables",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "title": "Pricing · Cloudflare Workers docs",
+      "exactMainTokens": 5208,
+      "tableCount": 19,
+      "codeCount": 42,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6972,
+          "avgNoiseTaxPct": 25.3,
+          "avgUrlNoisePct": 12,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1536,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 16073,
+          "avgNoiseTaxPct": 67.6,
+          "avgUrlNoisePct": 1.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2910,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 1,
+          "passPct": 50,
+          "httpStatuses": [
+            0,
+            200
+          ],
+          "avgTokens": 10423,
+          "avgNoiseTaxPct": 37.5,
+          "avgUrlNoisePct": 22.3,
+          "avgRecallPct": 50,
+          "avgLatencyMs": 18775,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6792,
+          "avgNoiseTaxPct": 23.3,
+          "avgUrlNoisePct": 1.2,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 536,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6886,
+          "avgNoiseTaxPct": 24.4,
+          "avgUrlNoisePct": 12.2,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 8607,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "zenrows_md": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            400,
+            400
+          ],
+          "avgTokens": 0,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 436,
+          "tableOk": false,
+          "codeOk": false
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4800,
+          "avgNoiseTaxPct": 15.4,
+          "avgUrlNoisePct": 15.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2478,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4918,
+          "avgNoiseTaxPct": 15,
+          "avgUrlNoisePct": 15,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1089,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 17767,
+          "avgNoiseTaxPct": 70.7,
+          "avgUrlNoisePct": 3.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 571,
+          "tableOk": true,
+          "codeOk": true
+        }
+      }
+    },
+    {
+      "id": "price_notion",
+      "category": "pricing_tables",
+      "url": "https://www.notion.com/pricing",
+      "title": "Notion Pricing Plans: Free, Plus, Business, & Enterprise.",
+      "exactMainTokens": 4135,
+      "tableCount": 0,
+      "codeCount": 9,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3014,
+          "avgNoiseTaxPct": 8,
+          "avgUrlNoisePct": 8,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 1428,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 5076,
+          "avgNoiseTaxPct": 18.6,
+          "avgUrlNoisePct": 7.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3459,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6579,
+          "avgNoiseTaxPct": 37.2,
+          "avgUrlNoisePct": 18.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1135,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4940,
+          "avgNoiseTaxPct": 16.3,
+          "avgUrlNoisePct": 7.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 740,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "apify_wcc": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2365,
+          "avgNoiseTaxPct": 3,
+          "avgUrlNoisePct": 3,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6558,
+          "avgNoiseTaxPct": 37,
+          "avgUrlNoisePct": 19.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 7267,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "local_chrome_readability": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2057,
+          "avgNoiseTaxPct": 3.5,
+          "avgUrlNoisePct": 3.5,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 3667,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "local_readability": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2087,
+          "avgNoiseTaxPct": 5.1,
+          "avgUrlNoisePct": 5.1,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 683,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6090,
+          "avgNoiseTaxPct": 32,
+          "avgUrlNoisePct": 7.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 572,
+          "tableOk": null,
+          "codeOk": false
+        }
+      }
+    },
+    {
+      "id": "price_github",
+      "category": "pricing_tables",
+      "url": "https://github.com/pricing",
+      "title": "GitHub plans and pricing · GitHub",
+      "exactMainTokens": 3052,
+      "tableCount": 0,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3898,
+          "avgNoiseTaxPct": 21.7,
+          "avgUrlNoisePct": 16.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1618,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4805,
+          "avgNoiseTaxPct": 36.5,
+          "avgUrlNoisePct": 1.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2637,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6453,
+          "avgNoiseTaxPct": 52.7,
+          "avgUrlNoisePct": 25.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3713,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3455,
+          "avgNoiseTaxPct": 11.7,
+          "avgUrlNoisePct": 5.7,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 423,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 1,
+          "passPct": 50,
+          "httpStatuses": [
+            0,
+            200
+          ],
+          "avgTokens": 1366,
+          "avgNoiseTaxPct": 4,
+          "avgUrlNoisePct": 4,
+          "avgRecallPct": 30,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6426,
+          "avgNoiseTaxPct": 52.5,
+          "avgUrlNoisePct": 23.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4028,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 181,
+          "avgNoiseTaxPct": 5,
+          "avgUrlNoisePct": 5,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 4113,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 181,
+          "avgNoiseTaxPct": 5,
+          "avgUrlNoisePct": 5,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 636,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6369,
+          "avgNoiseTaxPct": 52.1,
+          "avgUrlNoisePct": 12.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1009,
+          "tableOk": null,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "price_mongodb",
+      "category": "pricing_tables",
+      "url": "https://www.mongodb.com/pricing",
+      "title": "Pricing | MongoDB",
+      "exactMainTokens": 2941,
+      "tableCount": 3,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7390,
+          "avgNoiseTaxPct": 60.2,
+          "avgUrlNoisePct": 33.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1673,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8419,
+          "avgNoiseTaxPct": 65.1,
+          "avgUrlNoisePct": 30.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 5701,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8668,
+          "avgNoiseTaxPct": 65.2,
+          "avgUrlNoisePct": 36.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4997,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1060,
+          "avgNoiseTaxPct": 25.9,
+          "avgUrlNoisePct": 25.9,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 491,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2072,
+          "avgNoiseTaxPct": 18,
+          "avgUrlNoisePct": 18,
+          "avgRecallPct": 40,
+          "avgLatencyMs": 8607,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7953,
+          "avgNoiseTaxPct": 62,
+          "avgUrlNoisePct": 33.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 7312,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1302,
+          "avgNoiseTaxPct": 4.3,
+          "avgUrlNoisePct": 4.3,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 2980,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1302,
+          "avgNoiseTaxPct": 4.3,
+          "avgUrlNoisePct": 4.3,
+          "avgRecallPct": 60,
+          "avgLatencyMs": 665,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6636,
+          "avgNoiseTaxPct": 55.7,
+          "avgUrlNoisePct": 28,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4470,
+          "tableOk": true,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "blog_wiki_transformer",
+      "category": "tech_blogs_longform",
+      "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)",
+      "title": "Transformer (deep learning) - Wikipedia",
+      "exactMainTokens": 17785,
+      "tableCount": 0,
+      "codeCount": 2,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 37626,
+          "avgNoiseTaxPct": 52.7,
+          "avgUrlNoisePct": 32.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2008,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 55818,
+          "avgNoiseTaxPct": 68.2,
+          "avgUrlNoisePct": 29.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3311,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 66760,
+          "avgNoiseTaxPct": 73.3,
+          "avgUrlNoisePct": 38.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3908,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 31510,
+          "avgNoiseTaxPct": 43.6,
+          "avgUrlNoisePct": 30.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 657,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 38101,
+          "avgNoiseTaxPct": 53.3,
+          "avgUrlNoisePct": 34.1,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 62552,
+          "avgNoiseTaxPct": 71.6,
+          "avgUrlNoisePct": 43.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 7770,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 33539,
+          "avgNoiseTaxPct": 47,
+          "avgUrlNoisePct": 26.5,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 3205,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 34186,
+          "avgNoiseTaxPct": 48,
+          "avgUrlNoisePct": 26,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 655,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 71567,
+          "avgNoiseTaxPct": 75.2,
+          "avgUrlNoisePct": 26.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 671,
+          "tableOk": null,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "blog_arxiv_attention",
+      "category": "tech_blogs_longform",
+      "url": "https://arxiv.org/html/1706.03762v7",
+      "title": "Attention Is All You Need",
+      "exactMainTokens": 10380,
+      "tableCount": 10,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 14436,
+          "avgNoiseTaxPct": 28.1,
+          "avgUrlNoisePct": 12.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1712,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 13802,
+          "avgNoiseTaxPct": 24.8,
+          "avgUrlNoisePct": 0.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1838,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            403,
+            200
+          ],
+          "avgTokens": 56,
+          "avgNoiseTaxPct": 25.3,
+          "avgUrlNoisePct": 25.3,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 4455,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 9306,
+          "avgNoiseTaxPct": 1,
+          "avgUrlNoisePct": 1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 881,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 12583,
+          "avgNoiseTaxPct": 17.5,
+          "avgUrlNoisePct": 13.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 14743,
+          "avgNoiseTaxPct": 29.6,
+          "avgUrlNoisePct": 15,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4806,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 21130,
+          "avgNoiseTaxPct": 50.9,
+          "avgUrlNoisePct": 0.3,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 3292,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 21130,
+          "avgNoiseTaxPct": 50.9,
+          "avgUrlNoisePct": 0.3,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 759,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 33185,
+          "avgNoiseTaxPct": 68.7,
+          "avgUrlNoisePct": 2.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 840,
+          "tableOk": true,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "blog_cf_workers_ai",
+      "category": "tech_blogs_longform",
+      "url": "https://blog.cloudflare.com/workers-ai/",
+      "title": "Workers AI: serverless GPU-powered inference on Cloudflare’s global network | Cloudflare Blog",
+      "exactMainTokens": 3350,
+      "tableCount": 0,
+      "codeCount": 21,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6199,
+          "avgNoiseTaxPct": 46,
+          "avgUrlNoisePct": 30.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2106,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6098,
+          "avgNoiseTaxPct": 45.1,
+          "avgUrlNoisePct": 15.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2663,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 22748,
+          "avgNoiseTaxPct": 85.2,
+          "avgUrlNoisePct": 55,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2355,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4097,
+          "avgNoiseTaxPct": 18.2,
+          "avgUrlNoisePct": 15.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 759,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4413,
+          "avgNoiseTaxPct": 24.1,
+          "avgUrlNoisePct": 20.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "zenrows_md": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            400,
+            400
+          ],
+          "avgTokens": 0,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 463,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4389,
+          "avgNoiseTaxPct": 23.7,
+          "avgUrlNoisePct": 20.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2913,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3928,
+          "avgNoiseTaxPct": 14.7,
+          "avgUrlNoisePct": 12.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 551,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 19606,
+          "avgNoiseTaxPct": 82.9,
+          "avgUrlNoisePct": 24.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1127,
+          "tableOk": null,
+          "codeOk": true
+        }
+      }
+    },
+    {
+      "id": "blog_anthropic_agents",
+      "category": "tech_blogs_longform",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "title": "Building effective AI agents \\ Anthropic",
+      "exactMainTokens": 3262,
+      "tableCount": 0,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4276,
+          "avgNoiseTaxPct": 23.7,
+          "avgUrlNoisePct": 16.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1346,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4188,
+          "avgNoiseTaxPct": 22.1,
+          "avgUrlNoisePct": 14.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2029,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4968,
+          "avgNoiseTaxPct": 34.3,
+          "avgUrlNoisePct": 20.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 660,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4903,
+          "avgNoiseTaxPct": 33.5,
+          "avgUrlNoisePct": 20.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 420,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4282,
+          "avgNoiseTaxPct": 22.4,
+          "avgUrlNoisePct": 14.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4835,
+          "avgNoiseTaxPct": 32.5,
+          "avgUrlNoisePct": 20.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4338,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3682,
+          "avgNoiseTaxPct": 11.4,
+          "avgUrlNoisePct": 6.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3377,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3682,
+          "avgNoiseTaxPct": 11.4,
+          "avgUrlNoisePct": 6.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1430,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4689,
+          "avgNoiseTaxPct": 30.4,
+          "avgUrlNoisePct": 14.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1414,
+          "tableOk": null,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "cat_webscraping_list",
+      "category": "catalog_packages",
+      "url": "https://web-scraping.dev/products",
+      "title": "web-scraping.dev product page 1",
+      "exactMainTokens": 392,
+      "tableCount": 0,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 711,
+          "avgNoiseTaxPct": 44.9,
+          "avgUrlNoisePct": 32.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1158,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 857,
+          "avgNoiseTaxPct": 54.3,
+          "avgUrlNoisePct": 34.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1859,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1094,
+          "avgNoiseTaxPct": 64.2,
+          "avgUrlNoisePct": 36.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1458,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 371,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 556,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 573,
+          "avgNoiseTaxPct": 31.6,
+          "avgUrlNoisePct": 21.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1024,
+          "avgNoiseTaxPct": 61.7,
+          "avgUrlNoisePct": 37.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 5616,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 542,
+          "avgNoiseTaxPct": 27.7,
+          "avgUrlNoisePct": 23.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3463,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 542,
+          "avgNoiseTaxPct": 27.7,
+          "avgUrlNoisePct": 23.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1063,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 981,
+          "avgNoiseTaxPct": 60,
+          "avgUrlNoisePct": 32.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 970,
+          "tableOk": null,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "cat_webscraping_item",
+      "category": "catalog_packages",
+      "url": "https://web-scraping.dev/product/1",
+      "title": "web-scraping.dev product Box of Chocolate Candy",
+      "exactMainTokens": 445,
+      "tableCount": 2,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 898,
+          "avgNoiseTaxPct": 50.4,
+          "avgUrlNoisePct": 32.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1274,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 966,
+          "avgNoiseTaxPct": 54,
+          "avgUrlNoisePct": 34,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 2586,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1196,
+          "avgNoiseTaxPct": 62.8,
+          "avgUrlNoisePct": 38.8,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 1915,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 533,
+          "avgNoiseTaxPct": 25.6,
+          "avgUrlNoisePct": 25.6,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 1321,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 456,
+          "avgNoiseTaxPct": 2.4,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1072,
+          "avgNoiseTaxPct": 58.5,
+          "avgUrlNoisePct": 39,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 3368,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 508,
+          "avgNoiseTaxPct": 12.4,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2823,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 408,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 1005,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1265,
+          "avgNoiseTaxPct": 64.8,
+          "avgUrlNoisePct": 28.6,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 1067,
+          "tableOk": true,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "cat_books_toscrape",
+      "category": "catalog_packages",
+      "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+      "title": "A Light in the Attic | Books to Scrape - Sandbox",
+      "exactMainTokens": 315,
+      "tableCount": 1,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 390,
+          "avgNoiseTaxPct": 19.2,
+          "avgUrlNoisePct": 8.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1235,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 439,
+          "avgNoiseTaxPct": 28.2,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1503,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 545,
+          "avgNoiseTaxPct": 42.1,
+          "avgUrlNoisePct": 19.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1431,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 417,
+          "avgNoiseTaxPct": 24.5,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 463,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 444,
+          "avgNoiseTaxPct": 29.1,
+          "avgUrlNoisePct": 17.3,
+          "avgRecallPct": 50,
+          "avgLatencyMs": 8607,
+          "tableOk": true,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            400,
+            400
+          ],
+          "avgTokens": 0,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 444,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 500,
+          "avgNoiseTaxPct": 37,
+          "avgUrlNoisePct": 15.4,
+          "avgRecallPct": 50,
+          "avgLatencyMs": 5561,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 500,
+          "avgNoiseTaxPct": 37,
+          "avgUrlNoisePct": 15.4,
+          "avgRecallPct": 50,
+          "avgLatencyMs": 1079,
+          "tableOk": false,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 531,
+          "avgNoiseTaxPct": 40.7,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1067,
+          "tableOk": false,
+          "codeOk": null
+        }
+      }
+    },
+    {
+      "id": "cat_pypi_fastapi",
+      "category": "catalog_packages",
+      "url": "https://pypi.org/project/fastapi/",
+      "title": "fastapi · PyPI",
+      "exactMainTokens": 3219,
+      "tableCount": 0,
+      "codeCount": 106,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 48088,
+          "avgNoiseTaxPct": 93.3,
+          "avgUrlNoisePct": 66.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2076,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 48211,
+          "avgNoiseTaxPct": 93.3,
+          "avgUrlNoisePct": 29.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4244,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 56155,
+          "avgNoiseTaxPct": 94.3,
+          "avgUrlNoisePct": 65.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2866,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 46480,
+          "avgNoiseTaxPct": 93.1,
+          "avgUrlNoisePct": 34.5,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 4390,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8248,
+          "avgNoiseTaxPct": 61,
+          "avgUrlNoisePct": 52.9,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 54912,
+          "avgNoiseTaxPct": 94.1,
+          "avgUrlNoisePct": 67.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4585,
+          "tableOk": null,
+          "codeOk": true
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7941,
+          "avgNoiseTaxPct": 59.5,
+          "avgUrlNoisePct": 48.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2923,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8576,
+          "avgNoiseTaxPct": 62.5,
+          "avgUrlNoisePct": 47.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 429,
+          "tableOk": null,
+          "codeOk": false
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 49507,
+          "avgNoiseTaxPct": 93.5,
+          "avgUrlNoisePct": 28.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 443,
+          "tableOk": null,
+          "codeOk": false
+        }
+      }
+    },
+    {
+      "id": "cat_github_mcp",
+      "category": "catalog_packages",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "title": "GitHub - modelcontextprotocol/servers: Model Context Protocol Reference Servers · GitHub",
+      "exactMainTokens": 1598,
+      "tableCount": 1,
+      "codeCount": 33,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3087,
+          "avgNoiseTaxPct": 48.2,
+          "avgUrlNoisePct": 31.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1472,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4258,
+          "avgNoiseTaxPct": 62.5,
+          "avgUrlNoisePct": 12.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2105,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 12098,
+          "avgNoiseTaxPct": 86.8,
+          "avgUrlNoisePct": 38.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3842,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2383,
+          "avgNoiseTaxPct": 32.9,
+          "avgUrlNoisePct": 27.2,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 462,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "apify_wcc": {
+          "passedRounds": 1,
+          "passPct": 50,
+          "httpStatuses": [
+            0,
+            200
+          ],
+          "avgTokens": 1322,
+          "avgNoiseTaxPct": 19.8,
+          "avgUrlNoisePct": 14.3,
+          "avgRecallPct": 40,
+          "avgLatencyMs": 8607,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6555,
+          "avgNoiseTaxPct": 75.6,
+          "avgUrlNoisePct": 43.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 5100,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2811,
+          "avgNoiseTaxPct": 43.2,
+          "avgUrlNoisePct": 26.9,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 3460,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2811,
+          "avgNoiseTaxPct": 43.2,
+          "avgUrlNoisePct": 26.9,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 583,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 6455,
+          "avgNoiseTaxPct": 75.2,
+          "avgUrlNoisePct": 18.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 843,
+          "tableOk": true,
+          "codeOk": true
+        }
+      }
+    },
+    {
+      "id": "cat_hf_gpt2",
+      "category": "catalog_packages",
+      "url": "https://huggingface.co/openai-community/gpt2",
+      "title": "openai-community/gpt2 · Hugging Face",
+      "exactMainTokens": 1608,
+      "tableCount": 1,
+      "codeCount": 13,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3006,
+          "avgNoiseTaxPct": 46.5,
+          "avgUrlNoisePct": 23.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2647,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2589,
+          "avgNoiseTaxPct": 37.9,
+          "avgUrlNoisePct": 7.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3160,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            403,
+            403
+          ],
+          "avgTokens": 0,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 417,
+          "tableOk": false,
+          "codeOk": false
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 1724,
+          "avgNoiseTaxPct": 6.7,
+          "avgUrlNoisePct": 0.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 430,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2141,
+          "avgNoiseTaxPct": 24.9,
+          "avgUrlNoisePct": 16.7,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 5456,
+          "avgNoiseTaxPct": 70.5,
+          "avgUrlNoisePct": 31.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 15688,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2010,
+          "avgNoiseTaxPct": 20,
+          "avgUrlNoisePct": 9.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 3618,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 2010,
+          "avgNoiseTaxPct": 20,
+          "avgUrlNoisePct": 9.6,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 901,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4953,
+          "avgNoiseTaxPct": 67.5,
+          "avgUrlNoisePct": 8.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 878,
+          "tableOk": true,
+          "codeOk": true
+        }
+      }
+    },
+    {
+      "id": "ref_postgres_num",
+      "category": "open_structured_ref",
+      "url": "https://www.postgresql.org/docs/current/datatype-numeric.html",
+      "title": "PostgreSQL: Documentation: 19: 8.1. Numeric Types",
+      "exactMainTokens": 3202,
+      "tableCount": 3,
+      "codeCount": 155,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 5183,
+          "avgNoiseTaxPct": 38.2,
+          "avgUrlNoisePct": 14.3,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1381,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 5046,
+          "avgNoiseTaxPct": 36.5,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1771,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 5992,
+          "avgNoiseTaxPct": 46.5,
+          "avgUrlNoisePct": 22.1,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2477,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3810,
+          "avgNoiseTaxPct": 16,
+          "avgUrlNoisePct": 6.1,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 667,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 4009,
+          "avgNoiseTaxPct": 20.1,
+          "avgUrlNoisePct": 6.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 5629,
+          "avgNoiseTaxPct": 43.1,
+          "avgUrlNoisePct": 18.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4172,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3939,
+          "avgNoiseTaxPct": 18.7,
+          "avgUrlNoisePct": 4.3,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 3381,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 3939,
+          "avgNoiseTaxPct": 18.7,
+          "avgUrlNoisePct": 4.3,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 1009,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 5291,
+          "avgNoiseTaxPct": 39.5,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1144,
+          "tableOk": true,
+          "codeOk": false
+        }
+      }
+    },
+    {
+      "id": "ref_python_asyncio",
+      "category": "open_structured_ref",
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "title": "Coroutines and tasks — Python 3.15.3 documentation",
+      "exactMainTokens": 9184,
+      "tableCount": 1,
+      "codeCount": 261,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 15215,
+          "avgNoiseTaxPct": 39.6,
+          "avgUrlNoisePct": 22,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1737,
+          "tableOk": true,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 16738,
+          "avgNoiseTaxPct": 45.1,
+          "avgUrlNoisePct": 1.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2477,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 18346,
+          "avgNoiseTaxPct": 49.9,
+          "avgUrlNoisePct": 31,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2643,
+          "tableOk": true,
+          "codeOk": false
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 13561,
+          "avgNoiseTaxPct": 32.3,
+          "avgUrlNoisePct": 15.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 540,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 16519,
+          "avgNoiseTaxPct": 44.4,
+          "avgUrlNoisePct": 25.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 8607,
+          "tableOk": false,
+          "codeOk": false
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 17157,
+          "avgNoiseTaxPct": 46.5,
+          "avgUrlNoisePct": 22.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 6425,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 14922,
+          "avgNoiseTaxPct": 38.5,
+          "avgUrlNoisePct": 12,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2923,
+          "tableOk": false,
+          "codeOk": false
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 14922,
+          "avgNoiseTaxPct": 38.5,
+          "avgUrlNoisePct": 12,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 398,
+          "tableOk": false,
+          "codeOk": false
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 15442,
+          "avgNoiseTaxPct": 40.5,
+          "avgUrlNoisePct": 0.8,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 347,
+          "tableOk": false,
+          "codeOk": false
+        }
+      }
+    },
+    {
+      "id": "ref_sqlite_types",
+      "category": "open_structured_ref",
+      "url": "https://sqlite.org/datatype3.html",
+      "title": "Datatypes In SQLite",
+      "exactMainTokens": 6795,
+      "tableCount": 1,
+      "codeCount": 5,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8390,
+          "avgNoiseTaxPct": 19,
+          "avgUrlNoisePct": 8.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1477,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8143,
+          "avgNoiseTaxPct": 16.6,
+          "avgUrlNoisePct": 0.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 2655,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 10741,
+          "avgNoiseTaxPct": 36.7,
+          "avgUrlNoisePct": 0.2,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 1068,
+          "tableOk": false,
+          "codeOk": false
+        },
+        "tavily_extract": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7304,
+          "avgNoiseTaxPct": 7,
+          "avgUrlNoisePct": 0.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 898,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7648,
+          "avgNoiseTaxPct": 11.2,
+          "avgUrlNoisePct": 4.3,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 8607,
+          "tableOk": false,
+          "codeOk": false
+        },
+        "zenrows_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 8098,
+          "avgNoiseTaxPct": 16.1,
+          "avgUrlNoisePct": 8.5,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 4614,
+          "tableOk": false,
+          "codeOk": true
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7590,
+          "avgNoiseTaxPct": 10.5,
+          "avgUrlNoisePct": 4.3,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 3787,
+          "tableOk": false,
+          "codeOk": false
+        },
+        "local_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7590,
+          "avgNoiseTaxPct": 10.5,
+          "avgUrlNoisePct": 4.3,
+          "avgRecallPct": 80,
+          "avgLatencyMs": 1544,
+          "tableOk": false,
+          "codeOk": false
+        },
+        "raw_http_turndown": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 7993,
+          "avgNoiseTaxPct": 15,
+          "avgUrlNoisePct": 0.2,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1567,
+          "tableOk": false,
+          "codeOk": false
+        }
+      }
+    },
+    {
+      "id": "js_quotes_spa",
+      "category": "js_spa_open",
+      "url": "https://quotes.toscrape.com/js/",
+      "title": "Quotes to Scrape",
+      "exactMainTokens": 309,
+      "tableCount": 0,
+      "codeCount": 0,
+      "byProvider": {
+        "firecrawl": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 367,
+          "avgNoiseTaxPct": 15.8,
+          "avgUrlNoisePct": 4.9,
+          "avgRecallPct": 75,
+          "avgLatencyMs": 1186,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "scrapingbee_md": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 351,
+          "avgNoiseTaxPct": 12,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 1621,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "jina_reader": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 804,
+          "avgNoiseTaxPct": 61.6,
+          "avgUrlNoisePct": 44.4,
+          "avgRecallPct": 100,
+          "avgLatencyMs": 681,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "tavily_extract": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 0,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 993,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "apify_wcc": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 250,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 75,
+          "avgLatencyMs": 8607,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "zenrows_md": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            400,
+            400
+          ],
+          "avgTokens": 0,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 559,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_chrome_readability": {
+          "passedRounds": 2,
+          "passPct": 100,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 244,
+          "avgNoiseTaxPct": 0,
+          "avgUrlNoisePct": 0,
+          "avgRecallPct": 75,
+          "avgLatencyMs": 3947,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "local_readability": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 31,
+          "avgNoiseTaxPct": 97.9,
+          "avgUrlNoisePct": 71,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 1366,
+          "tableOk": null,
+          "codeOk": null
+        },
+        "raw_http_turndown": {
+          "passedRounds": 0,
+          "passPct": 0,
+          "httpStatuses": [
+            200,
+            200
+          ],
+          "avgTokens": 62,
+          "avgNoiseTaxPct": 24.2,
+          "avgUrlNoisePct": 24.2,
+          "avgRecallPct": 0,
+          "avgLatencyMs": 1094,
+          "tableOk": null,
+          "codeOk": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,828 @@
+{
+  "generatedAt": "2026-12-18T15:13:02.501Z",
+  "count": 28,
+  "rejectedCount": 7,
+  "urls": [
+    {
+      "id": "doc_react_useeffect",
+      "category": "js_docs",
+      "url": "https://react.dev/reference/react/useEffect",
+      "expectCode": true,
+      "expectTable": false,
+      "title": "useEffect – React",
+      "httpStatus": 200,
+      "httpHtmlBytes": 582464,
+      "httpTextLen": 44443,
+      "chromeBodyTextLen": 37926,
+      "chromeMainTextLen": 37108,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 157,
+      "isJsDependent": false,
+      "anchors": [
+        "useEffect",
+        "Reference",
+        "useEffect is a React Hook that",
+        "My Effect does something visual, and",
+        "Effects only run on the client"
+      ],
+      "chromeMainTokens": 8209
+    },
+    {
+      "id": "doc_nextjs_routes",
+      "category": "js_docs",
+      "url": "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+      "expectCode": true,
+      "expectTable": false,
+      "title": "route.js",
+      "httpStatus": 200,
+      "httpHtmlBytes": 1187064,
+      "httpTextLen": 16702,
+      "chromeBodyTextLen": 13572,
+      "chromeMainTextLen": 13066,
+      "chromeTableCount": 3,
+      "chromeCodeCount": 138,
+      "isJsDependent": false,
+      "anchors": [
+        "route.js",
+        "Reference",
+        "Route Handlers allow you to create",
+        "You can read headers with headers",
+        "Route Handlers can use Dynamic Segments"
+      ],
+      "chromeMainTokens": 2911
+    },
+    {
+      "id": "doc_cf_workers_fetch",
+      "category": "js_docs",
+      "url": "https://developers.cloudflare.com/workers/runtime-apis/fetch/",
+      "expectCode": true,
+      "expectTable": true,
+      "title": "Fetch · Cloudflare Workers docs",
+      "httpStatus": 200,
+      "httpHtmlBytes": 217743,
+      "httpTextLen": 18512,
+      "chromeBodyTextLen": 9842,
+      "chromeMainTextLen": 8184,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 93,
+      "isJsDependent": false,
+      "anchors": [
+        "Syntax",
+        "How the Accept-Encoding header is handled",
+        "The Fetch API ↗︎ provides an",
+        "An object that defines the content",
+        "To support requesting brotli from the"
+      ],
+      "chromeMainTokens": 1741
+    },
+    {
+      "id": "doc_tailwind_resp",
+      "category": "js_docs",
+      "url": "https://tailwindcss.com/docs/responsive-design",
+      "expectCode": true,
+      "expectTable": true,
+      "title": "Responsive design - Core concepts - Tailwind CSS",
+      "httpStatus": 200,
+      "httpHtmlBytes": 467575,
+      "httpTextLen": 15699,
+      "chromeBodyTextLen": 11497,
+      "chromeMainTextLen": 11538,
+      "chromeTableCount": 3,
+      "chromeCodeCount": 147,
+      "isJsDependent": false,
+      "anchors": [
+        "Responsive design",
+        "Overview",
+        "Using responsive utility variants to build",
+        "By default, the outer div is",
+        "By default, styles applied by rules"
+      ],
+      "chromeMainTokens": 2748
+    },
+    {
+      "id": "doc_mdn_fetch",
+      "category": "js_docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "expectCode": true,
+      "expectTable": false,
+      "title": "Using the Fetch API - Web APIs | MDN",
+      "httpStatus": 200,
+      "httpHtmlBytes": 184870,
+      "httpTextLen": 25024,
+      "chromeBodyTextLen": 14988,
+      "chromeMainTextLen": 14221,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 151,
+      "isJsDependent": false,
+      "anchors": [
+        "Using the Fetch API",
+        "Making a request",
+        "The Fetch API provides a JavaScript",
+        "a definition of the resource to",
+        "To set a request body, pass"
+      ],
+      "chromeMainTokens": 2831
+    },
+    {
+      "id": "doc_supabase_db",
+      "category": "js_docs",
+      "url": "https://supabase.com/docs/guides/database/overview",
+      "expectCode": true,
+      "expectTable": false,
+      "title": "Database | Supabase Docs",
+      "httpStatus": 200,
+      "httpHtmlBytes": 223188,
+      "httpTextLen": 7520,
+      "chromeBodyTextLen": 3040,
+      "chromeMainTextLen": 2244,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "Get started",
+        "Next steps",
+        "Visually using the Table Editor section",
+        "Connect to your databaseConnection strings, the",
+        "ExtensionsAdd Postgres extensions from the Dashboard"
+      ],
+      "chromeMainTokens": 439
+    },
+    {
+      "id": "doc_fastapi_first",
+      "category": "js_docs",
+      "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+      "expectCode": true,
+      "expectTable": false,
+      "title": "First Steps - FastAPI",
+      "httpStatus": 200,
+      "httpHtmlBytes": 144126,
+      "httpTextLen": 19174,
+      "chromeBodyTextLen": 11717,
+      "chromeMainTextLen": 10297,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 114,
+      "isJsDependent": false,
+      "anchors": [
+        "First Steps",
+        "Recap, step by step",
+        "Use the official FastAPI skill for",
+        "A \"schema\" is a definition or",
+        "It will show a JSON starting"
+      ],
+      "chromeMainTokens": 2396
+    },
+    {
+      "id": "price_vercel",
+      "category": "pricing_tables",
+      "url": "https://vercel.com/pricing",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+      "httpStatus": 200,
+      "httpHtmlBytes": 1297869,
+      "httpTextLen": 15936,
+      "chromeBodyTextLen": 6902,
+      "chromeMainTextLen": 13992,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "Scale your app,control your costs",
+        "Frequently asked questions",
+        "All the tokens and infrastructure you",
+        "Only pay for actual execution time",
+        "Our limits are listed here. Pro"
+      ],
+      "chromeMainTokens": 3133
+    },
+    {
+      "id": "price_supabase",
+      "category": "pricing_tables",
+      "url": "https://supabase.com/pricing",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "Pricing & Fees | Supabase",
+      "httpStatus": 200,
+      "httpHtmlBytes": 411117,
+      "httpTextLen": 20584,
+      "chromeBodyTextLen": 10457,
+      "chromeMainTextLen": 17950,
+      "chromeTableCount": 13,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "Predictable pricing, designed to scale",
+        "AI tools",
+        "Start building for free, collaborate with",
+        "Add features such as SSO, control",
+        "Compute instances are billed hourly and"
+      ],
+      "chromeMainTokens": 3926
+    },
+    {
+      "id": "price_linear",
+      "category": "pricing_tables",
+      "url": "https://linear.app/pricing",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "Pricing – Linear",
+      "httpStatus": 200,
+      "httpHtmlBytes": 857852,
+      "httpTextLen": 5875,
+      "chromeBodyTextLen": 3009,
+      "chromeMainTextLen": 4341,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "Pricing",
+        "Business"
+      ],
+      "chromeMainTokens": 707
+    },
+    {
+      "id": "price_cf_workers",
+      "category": "pricing_tables",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "Pricing · Cloudflare Workers docs",
+      "httpStatus": 200,
+      "httpHtmlBytes": 285464,
+      "httpTextLen": 36292,
+      "chromeBodyTextLen": 27861,
+      "chromeMainTextLen": 22953,
+      "chromeTableCount": 19,
+      "chromeCodeCount": 42,
+      "isJsDependent": false,
+      "anchors": [
+        "Pricing",
+        "Control usage costs",
+        "By default, users have access to",
+        "3 Requests to static assets are",
+        "For details on what is cached"
+      ],
+      "chromeMainTokens": 5208
+    },
+    {
+      "id": "price_notion",
+      "category": "pricing_tables",
+      "url": "https://www.notion.com/pricing",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "Notion Pricing Plans: Free, Plus, Business, & Enterprise.",
+      "httpStatus": 200,
+      "httpHtmlBytes": 410476,
+      "httpTextLen": 22894,
+      "chromeBodyTextLen": 5170,
+      "chromeMainTextLen": 21091,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 9,
+      "isJsDependent": false,
+      "anchors": [
+        "One tool to run your company.",
+        "Essentials for staying organized.",
+        "For individuals to organize personal projects",
+        "Connect multiple Calendars to manage work",
+        "Customize your top header, choose a"
+      ],
+      "chromeMainTokens": 4135
+    },
+    {
+      "id": "price_github",
+      "category": "pricing_tables",
+      "url": "https://github.com/pricing",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "GitHub plans and pricing · GitHub",
+      "httpStatus": 200,
+      "httpHtmlBytes": 1007820,
+      "httpTextLen": 21522,
+      "chromeBodyTextLen": 12124,
+      "chromeMainTextLen": 17861,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "Try the Copilot-powered platform",
+        "Enterprise",
+        "We get it, there's a lot",
+        "Enterprise Account to centrally manage multiple",
+        "5 per month for 50 GB"
+      ],
+      "chromeMainTokens": 3052
+    },
+    {
+      "id": "price_mongodb",
+      "category": "pricing_tables",
+      "url": "https://www.mongodb.com/pricing",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "Pricing | MongoDB",
+      "httpStatus": 200,
+      "httpHtmlBytes": 630893,
+      "httpTextLen": 19513,
+      "chromeBodyTextLen": 10332,
+      "chromeMainTextLen": 16132,
+      "chromeTableCount": 3,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "MongoDB Pricing",
+        "Atlas Core",
+        "Fully managed cloud deployment option built",
+        "Free and Flex include free Basic",
+        "How to select your cluster tier"
+      ],
+      "chromeMainTokens": 2941
+    },
+    {
+      "id": "blog_wiki_transformer",
+      "category": "tech_blogs_longform",
+      "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "Transformer (deep learning) - Wikipedia",
+      "httpStatus": 200,
+      "httpHtmlBytes": 830868,
+      "httpTextLen": 91226,
+      "chromeBodyTextLen": 84881,
+      "chromeMainTextLen": 71967,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 2,
+      "isJsDependent": false,
+      "anchors": [
+        "History",
+        "Training",
+        "Transformers allow parallel processing of tokens",
+        "Downstream fine-tuning tasks can include reading",
+        "An embedding or input-projection layer, which"
+      ],
+      "chromeMainTokens": 17785
+    },
+    {
+      "id": "blog_arxiv_attention",
+      "category": "tech_blogs_longform",
+      "url": "https://arxiv.org/html/1706.03762v7",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "Attention Is All You Need",
+      "httpStatus": 200,
+      "httpHtmlBytes": 188707,
+      "httpTextLen": 43652,
+      "chromeBodyTextLen": 40546,
+      "chromeMainTextLen": 40162,
+      "chromeTableCount": 10,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "Attention Is All You Need",
+        "References",
+        "Provided proper attribution is provided, Google",
+        "This section describes the training regime",
+        "We are grateful to Nal Kalchbrenner"
+      ],
+      "chromeMainTokens": 10380
+    },
+    {
+      "id": "blog_cf_workers_ai",
+      "category": "tech_blogs_longform",
+      "url": "https://blog.cloudflare.com/workers-ai/",
+      "expectCode": true,
+      "expectTable": false,
+      "title": "Workers AI: serverless GPU-powered inference on Cloudflare’s global network | Cloudflare Blog",
+      "httpStatus": 200,
+      "httpHtmlBytes": 344217,
+      "httpTextLen": 27284,
+      "chromeBodyTextLen": 17724,
+      "chromeMainTextLen": 15603,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 21,
+      "isJsDependent": false,
+      "anchors": [
+        "Workers AI - making inference just work",
+        "Models you know and love",
+        "Not too long ago, if you",
+        "Use it with any stack, anywhere",
+        "You can also bind Workers AI"
+      ],
+      "chromeMainTokens": 3350
+    },
+    {
+      "id": "blog_anthropic_agents",
+      "category": "tech_blogs_longform",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "expectCode": false,
+      "expectTable": false,
+      "title": "Building effective AI agents \\ Anthropic",
+      "httpStatus": 200,
+      "httpHtmlBytes": 226340,
+      "httpTextLen": 19136,
+      "chromeBodyTextLen": 18595,
+      "chromeMainTextLen": 17939,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "What are agents?",
+        "When (and when not) to use agents",
+        "In this post, we share what",
+        "See our cookbook for some sample",
+        "When to use this workflow: Routing"
+      ],
+      "chromeMainTokens": 3262
+    },
+    {
+      "id": "cat_webscraping_list",
+      "category": "catalog_packages",
+      "url": "https://web-scraping.dev/products",
+      "expectCode": false,
+      "expectTable": false,
+      "title": "web-scraping.dev product page 1",
+      "httpStatus": 200,
+      "httpHtmlBytes": 17153,
+      "httpTextLen": 2087,
+      "chromeBodyTextLen": 1958,
+      "chromeMainTextLen": 1870,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "Box of Chocolate Candy",
+        "Dark Red Energy Potion"
+      ],
+      "chromeMainTokens": 392
+    },
+    {
+      "id": "cat_webscraping_item",
+      "category": "catalog_packages",
+      "url": "https://web-scraping.dev/product/1",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "web-scraping.dev product Box of Chocolate Candy",
+      "httpStatus": 200,
+      "httpHtmlBytes": 33868,
+      "httpTextLen": 1647,
+      "chromeBodyTextLen": 1877,
+      "chromeMainTextLen": 1762,
+      "chromeTableCount": 2,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "Absolutely delicious! The orange flavor is",
+        "I bought these as a gift",
+        "Nice variety of flavors. The chocolate",
+        "The cherry flavor is amazing. Will",
+        "A bit pricey, but the quality"
+      ],
+      "chromeMainTokens": 445
+    },
+    {
+      "id": "cat_books_toscrape",
+      "category": "catalog_packages",
+      "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+      "expectCode": false,
+      "expectTable": true,
+      "title": "A Light in the Attic | Books to Scrape - Sandbox",
+      "httpStatus": 200,
+      "httpHtmlBytes": 9279,
+      "httpTextLen": 1573,
+      "chromeBodyTextLen": 1492,
+      "chromeMainTextLen": 1393,
+      "chromeTableCount": 1,
+      "chromeCodeCount": 0,
+      "isJsDependent": false,
+      "anchors": [
+        "A Light in the Attic",
+        "Product Description"
+      ],
+      "chromeMainTokens": 315
+    },
+    {
+      "id": "cat_pypi_fastapi",
+      "category": "catalog_packages",
+      "url": "https://pypi.org/project/fastapi/",
+      "expectCode": true,
+      "expectTable": false,
+      "title": "fastapi · PyPI",
+      "httpStatus": 200,
+      "httpHtmlBytes": 642169,
+      "httpTextLen": 41200,
+      "chromeBodyTextLen": 14268,
+      "chromeMainTextLen": 14409,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 106,
+      "isJsDependent": false,
+      "anchors": [
+        "Sponsors",
+        "Opinions",
+        "FastAPI framework, high performance, easy to",
+        "Short: Minimize code duplication. Multiple features",
+        "There's a FastAPI mini documentary released"
+      ],
+      "chromeMainTokens": 3219
+    },
+    {
+      "id": "cat_github_mcp",
+      "category": "catalog_packages",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "expectCode": true,
+      "expectTable": false,
+      "title": "GitHub - modelcontextprotocol/servers: Model Context Protocol Reference Servers · GitHub",
+      "httpStatus": 200,
+      "httpHtmlBytes": 335662,
+      "httpTextLen": 11546,
+      "chromeBodyTextLen": 10468,
+      "chromeMainTextLen": 7596,
+      "chromeTableCount": 1,
+      "chromeCodeCount": 33,
+      "isJsDependent": false,
+      "anchors": [
+        "Model Context Protocol servers",
+        "🌟 Reference Servers",
+        "This repository is a collection of",
+        "Memory - Knowledge graph-based persistent memory",
+        "GitLab - GitLab API, enabling project"
+      ],
+      "chromeMainTokens": 1598
+    },
+    {
+      "id": "cat_hf_gpt2",
+      "category": "catalog_packages",
+      "url": "https://huggingface.co/openai-community/gpt2",
+      "expectCode": true,
+      "expectTable": true,
+      "title": "openai-community/gpt2 · Hugging Face",
+      "httpStatus": 200,
+      "httpHtmlBytes": 254048,
+      "httpTextLen": 12499,
+      "chromeBodyTextLen": 11845,
+      "chromeMainTextLen": 6937,
+      "chromeTableCount": 1,
+      "chromeCodeCount": 13,
+      "isJsDependent": false,
+      "anchors": [
+        "Model description",
+        "Intended uses & limitations",
+        "Pretrained model on English language using",
+        "This is the smallest version of",
+        "You can use this model directly"
+      ],
+      "chromeMainTokens": 1608
+    },
+    {
+      "id": "ref_postgres_num",
+      "category": "open_structured_ref",
+      "url": "https://www.postgresql.org/docs/current/datatype-numeric.html",
+      "expectCode": true,
+      "expectTable": true,
+      "title": "PostgreSQL: Documentation: 19: 8.1. Numeric Types",
+      "httpStatus": 200,
+      "httpHtmlBytes": 41321,
+      "httpTextLen": 16059,
+      "chromeBodyTextLen": 15939,
+      "chromeMainTextLen": 14991,
+      "chromeTableCount": 3,
+      "chromeCodeCount": 155,
+      "isJsDependent": false,
+      "anchors": [
+        "8.1. Numeric Types",
+        "Numeric types consist of two-, four",
+        "will round values to 1 decimal",
+        "If you require exact storage and",
+        "This shortest-precise output format is much"
+      ],
+      "chromeMainTokens": 3202
+    },
+    {
+      "id": "ref_python_asyncio",
+      "category": "open_structured_ref",
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "expectCode": true,
+      "expectTable": false,
+      "title": "Coroutines and tasks — Python 3.15.3 documentation",
+      "httpStatus": 200,
+      "httpHtmlBytes": 178489,
+      "httpTextLen": 46614,
+      "chromeBodyTextLen": 46782,
+      "chromeMainTextLen": 43366,
+      "chromeTableCount": 1,
+      "chromeCodeCount": 261,
+      "isJsDependent": false,
+      "anchors": [
+        "Coroutines and tasks",
+        "Coroutines",
+        "This section outlines high-level asyncio APIs",
+        "Note that expected output now shows",
+        "In this documentation the term “coroutine"
+      ],
+      "chromeMainTokens": 9184
+    },
+    {
+      "id": "ref_sqlite_types",
+      "category": "open_structured_ref",
+      "url": "https://sqlite.org/datatype3.html",
+      "expectCode": true,
+      "expectTable": true,
+      "title": "Datatypes In SQLite",
+      "httpStatus": 200,
+      "httpHtmlBytes": 40086,
+      "httpTextLen": 29722,
+      "chromeBodyTextLen": 29061,
+      "chromeMainTextLen": 29519,
+      "chromeTableCount": 1,
+      "chromeCodeCount": 5,
+      "isJsDependent": false,
+      "anchors": [
+        "1. Datatypes In SQLite",
+        "2. Storage Classes and Datatypes",
+        "Most SQL database engines (every SQL",
+        "TEXT. The value is a text",
+        "SQLite recognizes the keywords \"TRUE\" and"
+      ],
+      "chromeMainTokens": 6795
+    },
+    {
+      "id": "js_quotes_spa",
+      "category": "js_spa_open",
+      "url": "https://quotes.toscrape.com/js/",
+      "expectCode": false,
+      "expectTable": false,
+      "title": "Quotes to Scrape",
+      "httpStatus": 200,
+      "httpHtmlBytes": 5808,
+      "httpTextLen": 96,
+      "chromeBodyTextLen": 1499,
+      "chromeMainTextLen": 1414,
+      "chromeTableCount": 0,
+      "chromeCodeCount": 0,
+      "isJsDependent": true,
+      "anchors": [
+        "The world as we have created it",
+        "Tags: change deep-thoughts thinking world",
+        "It is our choices, Harry, that show",
+        "There are only two ways to live"
+      ],
+      "chromeMainTokens": 309
+    }
+  ],
+  "rejected": [
+    {
+      "id": "doc_stripe_charges",
+      "url": "https://docs.stripe.com/api/charges/object",
+      "httpInfo": {
+        "status": 200,
+        "finalUrl": "https://docs.stripe.com/api/charges/object",
+        "htmlBytes": 1958707,
+        "textLen": 21843,
+        "blocked": false
+      },
+      "chromeInfo": {
+        "status": 0,
+        "title": "",
+        "mainTextLen": 0,
+        "anchors": [],
+        "tableCount": 0,
+        "codeCount": 0,
+        "blocked": true,
+        "error": "TimeoutError: Navigation timeout of 20000 ms exceeded"
+      }
+    },
+    {
+      "id": "price_stripe",
+      "url": "https://stripe.com/pricing",
+      "httpInfo": {
+        "status": 200,
+        "finalUrl": "https://stripe.com/en-sg/pricing",
+        "htmlBytes": 323794,
+        "textLen": 11852,
+        "blocked": false
+      },
+      "chromeInfo": {
+        "status": 0,
+        "title": "",
+        "mainTextLen": 0,
+        "anchors": [],
+        "tableCount": 0,
+        "codeCount": 0,
+        "blocked": true,
+        "error": "TimeoutError: Navigation timeout of 20000 ms exceeded"
+      }
+    },
+    {
+      "id": "blog_fowler_micro",
+      "url": "https://martinfowler.com/articles/microservices.html",
+      "httpInfo": {
+        "status": 200,
+        "finalUrl": "https://martinfowler.com/articles/microservices.html",
+        "htmlBytes": 86071,
+        "textLen": 50705,
+        "blocked": false
+      },
+      "chromeInfo": {
+        "status": 200,
+        "title": "Microservices",
+        "bodyTextLen": 45567,
+        "mainTextLen": 67,
+        "tableCount": 0,
+        "codeCount": 0,
+        "anchors": [
+          "content"
+        ],
+        "blocked": true
+      }
+    },
+    {
+      "id": "blog_stripe_api",
+      "url": "https://stripe.com/blog/payment-api-design",
+      "httpInfo": {
+        "status": 0,
+        "error": "TypeError: fetch failed",
+        "htmlBytes": 0,
+        "textLen": 0,
+        "blocked": true
+      },
+      "chromeInfo": {
+        "status": 0,
+        "title": "",
+        "mainTextLen": 0,
+        "anchors": [],
+        "tableCount": 0,
+        "codeCount": 0,
+        "blocked": true,
+        "error": "Error: net::ERR_CONNECTION_CLOSED at https://stripe.com/blog/payment-api-design"
+      }
+    },
+    {
+      "id": "blog_paulgraham",
+      "url": "https://paulgraham.com/superlinear.html",
+      "httpInfo": {
+        "status": 200,
+        "finalUrl": "https://paulgraham.com/superlinear.html",
+        "htmlBytes": 33459,
+        "textLen": 24997,
+        "blocked": false
+      },
+      "chromeInfo": {
+        "status": 200,
+        "title": "Superlinear Returns",
+        "bodyTextLen": 24981,
+        "mainTextLen": 24981,
+        "tableCount": 3,
+        "codeCount": 0,
+        "anchors": [],
+        "blocked": false
+      }
+    },
+    {
+      "id": "cat_npm_zod",
+      "url": "https://www.npmjs.com/package/zod",
+      "httpInfo": {
+        "status": 403,
+        "finalUrl": "https://www.npmjs.com/package/zod",
+        "htmlBytes": 5469,
+        "textLen": 58,
+        "blocked": true
+      },
+      "chromeInfo": {
+        "status": 403,
+        "title": "请稍候…",
+        "bodyTextLen": 115,
+        "mainTextLen": 62,
+        "tableCount": 0,
+        "codeCount": 0,
+        "anchors": [
+          "www.npmjs.com",
+          "正在进行安全验证"
+        ],
+        "blocked": true
+      }
+    },
+    {
+      "id": "ref_w3c_wcag",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "httpInfo": {
+        "status": 403,
+        "finalUrl": "https://www.w3.org/TR/WCAG22/",
+        "htmlBytes": 5421,
+        "textLen": 58,
+        "blocked": true
+      },
+      "chromeInfo": {
+        "status": 403,
+        "title": "请稍候…",
+        "bodyTextLen": 112,
+        "mainTextLen": 59,
+        "tableCount": 0,
+        "codeCount": 0,
+        "anchors": [
+          "www.w3.org",
+          "正在进行安全验证"
+        ],
+        "blocked": true
+      }
+    }
+  ],
+  "hardenedAt": "2026-12-19T02:11:45.552Z",
+  "tokenization": "exact o200k_base on stripped main/article DOM"
+}
