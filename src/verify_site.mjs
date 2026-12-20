@@ -3,7 +3,7 @@ import path from 'node:path';
 
 async function main() {
   const siteDir = path.resolve('site');
-  const required = ['index.html', 'styles.css', 'app.js', 'data/benchmark.json', 'robots.txt', 'sitemap.xml'];
+  const required = ['index.html', 'styles.css', 'app.js', 'favicon.svg', 'apple-touch-icon.png', 'og-card.png', 'data/benchmark.json', 'robots.txt', 'sitemap.xml'];
   for (const rel of required) {
     const full = path.join(siteDir, rel);
     const stat = await fs.stat(full);

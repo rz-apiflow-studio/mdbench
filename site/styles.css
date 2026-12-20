@@ -90,16 +90,25 @@ code, .mono {
 
 .masthead-left {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--serif);
   font-size: 22px;
   font-weight: 600;
   color: var(--ink);
   letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.brand-mark {
+  display: block;
+  flex-shrink: 0;
 }
 
 .wordmark:hover {
