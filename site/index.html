@@ -4,13 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="aufaKhUZ3SE5sk0eKlHggfnHm4V1nyeVmT0djEwqYGI" />
-  <title>MDBench — The Hidden Token Tax of AI Web Scrapers (Firecrawl vs Jina vs ScrapingBee vs Tavily vs Apify vs ZenRows)</title>
-  <meta name="description" content="504 live scrapes across 9 Web-to-Markdown APIs and DIY extractors on 28 open public URLs. Exact o200k_base Garbage Token Tax, reliability, GFM table/code fidelity, and true total LLM pipeline cost." />
+  <title>MDBench — The Hidden Token Tax of AI Web Scrapers</title>
+  <meta name="description" content="Independent benchmark of 9 Web-to-Markdown APIs and DIY extractors across 504 live scrapes (28 open public URLs × 2 rounds). Exact o200k_base Garbage Token Tax, reliability, GFM table/code fidelity, and true total LLM pipeline cost." />
   <link rel="canonical" href="https://mdbench.continuumspec.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="MDBench — The Hidden Token Tax of AI Web Scrapers" />
-  <meta property="og:description" content="Why 'cheap' $0.66/1k Jina Reader actually costs $33.48/1k total (+$10.50/1k more than Firecrawl v2). 504 reproducible scrapes across 9 tools." />
+  <meta property="og:description" content="Across 504 live scrapes, 'cheap' $0.66/1k Jina Reader costs $33.48/1k total once fed into an LLM — +$10.50/1k more than Firecrawl v2 ($22.98/1k, 100% pass rate)." />
   <meta property="og:url" content="https://mdbench.continuumspec.com/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
   {
@@ -31,87 +34,156 @@
   </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>MDBench</span>
-        <span class="brand-tag">v1.0 · 504 scrapes</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
+  <div class="top-rule" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="masthead-left">
+        <a class="wordmark" href="#top">MDBench</a>
+        <span class="masthead-sep" aria-hidden="true">/</span>
+        <span class="masthead-sub">Web-to-Markdown Telemetry · Report v1.0</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#chart">Frontier</a>
         <a href="#leaderboard">Leaderboard</a>
-        <a href="#calculator">Token Tax Calculator</a>
-        <a href="#microscope">URL Microscope</a>
+        <a href="#calculator">Cost Model</a>
+        <a href="#microscope">URL Inspector</a>
         <a href="#methodology">Methodology</a>
-        <a class="nav-btn" href="https://github.com/rz-apiflow-studio/mdbench" target="_blank" rel="noopener">GitHub (MIT)</a>
+        <a class="nav-repo" href="https://github.com/rz-apiflow-studio/mdbench" target="_blank" rel="noopener">GitHub (MIT) ↗</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <div class="hero">
-      <div class="wrap">
-        <div class="eyebrow">DEC 2026 · 2 INDEPENDENT ROUNDS × 28 OPEN PUBLIC URLS × 9 PROVIDERS · o200k_base</div>
-        <h1>The Hidden Token Tax of AI Web Scrapers</h1>
-        <p class="hero-sub">
-          Comparing raw scraping API prices misses the real bill. Across <strong>504 live scrapes</strong>,
-          "cheap" <strong>$0.66/1k Jina Reader</strong> dumps <strong>13,129 avg tokens/page</strong> (63.1% Garbage Token Tax),
-          costing <strong>$33.48/1k total</strong> once fed into GPT/Claude — <strong>+$10.50/1k more</strong> than
-          <strong>Firecrawl v2 ($22.98/1k)</strong>, the only provider with <strong>100.0% reliability (56/56)</strong>.
-        </p>
+    <!-- Editorial Hero + Summary Ledger -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="kicker">Empirical Benchmark · Dec 2026 · 504 Live Scrapes · tiktoken o200k_base</div>
+          <h1>The Hidden Token Tax of AI Web Scrapers</h1>
+          <p class="deck">
+            Raw scraping API pricing hides the majority of an LLM ingestion bill. Across
+            <strong>2 independent rounds × 28 open public URLs × 9 extractors</strong>,
+            the cheapest API by sticker price—<strong>Jina Reader ($0.66/1k)</strong>—emits
+            <strong>13,129 avg tokens/page</strong> (63.1% boilerplate &amp; URL overhead), costing
+            <strong>$33.48/1k total</strong> once tokenized into GPT/Claude. That is
+            <strong>+$10.50/1k more</strong> than <strong>Firecrawl v2 ($22.98/1k)</strong>,
+            the only provider to clear <strong>100.0% reliability (56/56)</strong>.
+          </p>
+          <div class="byline">
+            <span><strong>Corpus:</strong> 28 white-hat public URLs (zero CAPTCHAs)</span>
+            <span><strong>Stability:</strong> ±0.0–1.6pp across rounds</span>
+            <span><strong>Data:</strong> <a href="./data/benchmark.json" download="mdbench_dataset.json">benchmark.json (115 KB)</a></span>
+          </div>
+        </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Only 100% Reliable API</div>
-            <div class="kpi-val green"><a href="https://firecrawl.link/ronchi-zhang" target="_blank" rel="noopener sponsored" style="color:var(--green)">Firecrawl v2</a></div>
-            <div class="kpi-note">56/56 passed across 2 rounds · #1 code blocks (93.3%) · $22.98/1k total pipeline · <a href="https://firecrawl.link/ronchi-zhang" target="_blank" rel="noopener sponsored">10% off link*</a>.</div>
+        <aside class="ledger" aria-label="Key Benchmark Findings">
+          <div class="ledger-head">
+            <span>Executive Summary</span>
+            <span class="mono">R1 + R2 (n = 504)</span>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Hidden Token Tax Spread</div>
-            <div class="kpi-val amber">36.0 pp</div>
-            <div class="kpi-note">Jina Reader (63.1% ±1.0pp) vs Tavily Extract (27.1% ±0.0pp) · up to 9.6× single-page bloat.</div>
+          <dl class="ledger-list">
+            <div class="ledger-row">
+              <dt>Only 100% Reliable API</dt>
+              <dd>
+                <a class="ledger-link" href="https://firecrawl.link/ronchi-zhang" target="_blank" rel="noopener sponsored">Firecrawl v2 ↗</a>
+                <span class="ledger-meta">56/56 pass · #1 code (93.3%) · $22.98/1k (<a href="https://firecrawl.link/ronchi-zhang" target="_blank" rel="noopener sponsored">10% off*</a>)</span>
+              </dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Garbage Token Tax Spread</dt>
+              <dd>
+                <span class="val-bad">36.0 pp</span>
+                <span class="ledger-meta">Jina 63.1% vs Tavily 27.1% (up to 9.6× page bloat)</span>
+              </dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Lowest Commercial Total</dt>
+              <dd>
+                <span class="val-strong">$19.57 / 1k</span>
+                <span class="ledger-meta">Apify Crawler ($19.57) &amp; Tavily ($20.07) vs Jina ($33.48)</span>
+              </dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Fastest Median Latency</dt>
+              <dd>
+                <span class="val-strong">481 ms P50</span>
+                <span class="ledger-meta">Tavily Extract (note: 2 silent HTTP 200 empty stubs)</span>
+              </dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Largest Structural Failure</dt>
+              <dd>
+                <span class="val-bad">0.0% Tables</span>
+                <span class="ledger-meta">ZenRows MD flattened every HTML table &amp; 400-blocked 3 sites</span>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Figure 1: Interactive SVG Pareto Frontier & Cost Decomposition -->
+    <section id="chart" class="band">
+      <div class="wrap">
+        <div class="figure-shell">
+          <div class="figure-header">
+            <div>
+              <div class="fig-kicker">Figure 1 · Cross-Provider Trade-Off</div>
+              <h2 id="fig-title">Reliability vs. True Total Pipeline Cost (per 1,000 Clean Pages)</h2>
+              <p id="fig-sub">
+                Each point plots 2-round pass rate against total end-to-end spend (effective scrape API cost + downstream LLM input tokens at $2.50/1M). Upper-left is optimal.
+              </p>
+            </div>
+            <div class="seg-tabs" role="tablist" aria-label="Chart view">
+              <button type="button" class="seg-btn active" data-chart="scatter" role="tab" aria-selected="true">Pareto Frontier</button>
+              <button type="button" class="seg-btn" data-chart="breakdown" role="tab" aria-selected="false">Cost Breakdown</button>
+            </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Lowest Total Commercial Cost</div>
-            <div class="kpi-val cyan">$19.57 / 1k</div>
-            <div class="kpi-note">Apify Crawler ($19.57) &amp; Tavily ($20.07) vs Jina ($33.48) &amp; ZenRows ($33.19).</div>
+
+          <div class="figure-legend" id="fig-legend"></div>
+
+          <div class="chart-stage" id="chart-stage">
+            <div class="chart-loading">Rendering verified 504-scrape telemetry…</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Biggest Commercial Failures</div>
-            <div class="kpi-val rose">0.0% Tables</div>
-            <div class="kpi-note">ZenRows flattened 100% of HTML tables &amp; returned 400 REQS001 on Cloudflare Docs &amp; toscrape.com.</div>
+
+          <div class="figure-foot">
+            <span>Source: MDBench v1.0 (504 live scrapes, Dec 19, 2026) · Tokenizer: <code>o200k_base</code> · LLM reference rate: $2.50 / 1M input tokens.</span>
+            <span>Hover any point or bar for exact metrics · Solid markers = Commercial APIs, Hollow rings = DIY baselines.</span>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <section id="leaderboard">
+    <!-- Table 1: Master Leaderboard -->
+    <section id="leaderboard" class="band">
       <div class="wrap">
         <div class="sec-head">
           <div>
+            <div class="sec-num">Table 01</div>
             <h2>Master 9-Provider Leaderboard</h2>
-            <p>Click any column header to sort, or filter by page category to recompute metrics directly from all 504 scrapes.</p>
+            <p>Click any column header to sort, or slice by page category to recompute every metric directly from the raw 2-round telemetry.</p>
           </div>
-          <a class="nav-btn" href="./data/benchmark.json" download="mdbench_dataset.json">Download Raw JSON</a>
+          <a class="btn-outline" href="./data/benchmark.json" download="mdbench_dataset.json">Download Raw JSON ↓</a>
         </div>
 
-        <div class="controls-bar">
-          <div class="pills" id="cat-pills" role="tablist" aria-label="Page Categories"></div>
-          <label class="toggle-wrap">
+        <div class="toolbar">
+          <div class="cat-tabs" id="cat-pills" role="tablist" aria-label="Page Categories"></div>
+          <label class="check-inline">
             <input type="checkbox" id="toggle-diy" checked />
-            <span>Show DIY open-source baselines (3)</span>
+            <span>Include DIY baselines (3)</span>
           </label>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-frame">
           <table id="leader-table">
             <thead>
               <tr>
                 <th data-sort="name">Provider</th>
-                <th data-sort="passRate">Pass Rate</th>
+                <th data-sort="passRate" class="sorted">Pass Rate ▼</th>
                 <th data-sort="recall">Recall</th>
-                <th data-sort="avgTokens">Avg Tokens</th>
-                <th data-sort="noiseTax" class="sorted">Noise Tax ↓</th>
+                <th data-sort="avgTokens">Avg Tok</th>
+                <th data-sort="noiseTax">Noise Tax</th>
                 <th data-sort="tablePct">Tables</th>
                 <th data-sort="codePct">Code</th>
                 <th data-sort="p50">P50 (ms)</th>
@@ -121,34 +193,46 @@
               </tr>
             </thead>
             <tbody id="leader-body">
-              <tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px;">Loading audited 504-scrape dataset…</td></tr>
+              <tr><td colspan="11" class="loading-cell">Loading audited 504-scrape dataset…</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="font-size:12px;color:var(--dim);margin:10px 0 0;font-family:var(--mono);">
-          * API / 1k Clean reflects entry paid tier ÷ pass rate (Firecrawl Hobby $3.80/1k → Standard drops to $0.99/1k). LLM / 1k assumes $2.50 / 1M input tokens (o200k_base). Outbound provider links may include affiliate links (<a href="#methodology">disclosure</a>).
+
+        <p class="table-note">
+          Notes: <code>API / 1k</code> reflects entry paid tier divided by pass rate (Firecrawl Hobby $3.80/1k drops to $0.99/1k on Standard).
+          <code>LLM / 1k</code> assumes $2.50 / 1M input tokens (<code>o200k_base</code>). ± values denote max absolute delta between Round 1 and Round 2.
+          Outbound links marked ↗ may include affiliate links at zero cost to readers (<a href="#methodology">disclosure</a>).
         </p>
       </div>
     </section>
 
-    <section id="calculator">
+    <!-- Interactive Cost Calculator -->
+    <section id="calculator" class="band band-alt">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <h2>AI Scraper Hidden Token Tax Calculator</h2>
-            <p>Model your real monthly pipeline spend: <strong>Scrape API Bill + Downstream LLM Input Token Bill</strong>.</p>
+            <div class="sec-num">Model 02</div>
+            <h2>Pipeline Token Tax Calculator</h2>
+            <p>Decompose monthly spend into <strong>Scrape API Fees</strong>, <strong>Useful Signal LLM Tokens</strong>, and <strong>Wasted Garbage Token Tax</strong>.</p>
           </div>
         </div>
 
-        <div class="calc-grid">
-          <div class="calc-panel">
-            <div class="field">
-              <label for="pages-range"><span>Monthly Pages Scraped</span><strong id="pages-val">50,000 / mo</strong></label>
+        <div class="calc-layout">
+          <div class="calc-controls">
+            <div class="ctrl-group">
+              <label for="pages-range">
+                <span>Monthly Pages Scraped</span>
+                <strong id="pages-val">50,000 / mo</strong>
+              </label>
               <input id="pages-range" type="range" min="1000" max="500000" step="1000" value="50000" />
+              <div class="range-ticks"><span>1k</span><span>100k</span><span>250k</span><span>500k</span></div>
             </div>
 
-            <div class="field">
-              <label for="llm-preset"><span>Downstream LLM Input Cost</span><strong id="llm-val">$2.50 / 1M</strong></label>
+            <div class="ctrl-group">
+              <label for="llm-preset">
+                <span>Downstream LLM Input Price</span>
+                <strong id="llm-val">$2.50 / 1M</strong>
+              </label>
               <select id="llm-preset">
                 <option value="2.50" selected>GPT-4o / Mid-Frontier ($2.50 / 1M)</option>
                 <option value="3.00">Claude Sonnet ($3.00 / 1M)</option>
@@ -158,7 +242,7 @@
               </select>
             </div>
 
-            <div class="field">
+            <div class="ctrl-group">
               <label for="tier-select"><span>Scraping API Pricing Tier</span></label>
               <select id="tier-select">
                 <option value="entry" selected>Entry / Hobby Tier (5k–75k credits)</option>
@@ -166,18 +250,18 @@
               </select>
             </div>
 
-            <div class="savings-box">
-              <div class="s-title">Max Commercial Monthly Savings</div>
-              <div class="s-amt" id="savings-monthly">$0 / mo</div>
-              <div class="s-desc" id="savings-desc">Comparing highest vs lowest total commercial pipeline cost.</div>
+            <div class="callout-savings">
+              <div class="callout-label">Commercial Pipeline Delta</div>
+              <div class="callout-num" id="savings-monthly">$0 / mo</div>
+              <p class="callout-desc" id="savings-desc">Comparing highest vs. lowest total commercial pipeline spend.</p>
             </div>
           </div>
 
-          <div class="bars-panel">
-            <div class="legend">
-              <span><i class="swatch" style="background:var(--cyan)"></i>Scraping API Cost</span>
-              <span><i class="swatch" style="background:var(--amber)"></i>Downstream LLM Tokens (Clean–Moderate)</span>
-              <span><i class="swatch" style="background:var(--rose)"></i>High Garbage Token Tax (&gt;50%)</span>
+          <div class="calc-results">
+            <div class="bar-legend">
+              <span><i class="sw sw-api"></i>Scrape API Bill</span>
+              <span><i class="sw sw-sig"></i>Useful Signal LLM Tokens</span>
+              <span><i class="sw sw-tax"></i>Garbage Token Tax Wasted</span>
             </div>
             <div id="calc-bars"></div>
           </div>
@@ -185,83 +269,116 @@
       </div>
     </section>
 
-    <section id="microscope">
+    <!-- Single-URL Microscope -->
+    <section id="microscope" class="band">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <h2>Single-URL Microscope (All 28 Public Pages)</h2>
-            <p>Inspect exact 2-round token counts, Noise Tax %, recall, and HTTP error codes side-by-side on any tested page.</p>
+            <div class="sec-num">Inspector 03</div>
+            <h2>Single-URL Token Microscope (28 Public Pages)</h2>
+            <p>Inspect exact 2-round token counts, Noise Tax %, and HTTP status codes against the dashed <strong>1.0× Ground Truth</strong> line.</p>
           </div>
         </div>
 
-        <div class="micro-controls">
-          <div class="pills" id="quick-urls"></div>
-          <select id="url-select" aria-label="Select tested URL"></select>
+        <div class="micro-bar">
+          <div class="quick-tabs" id="quick-urls"></div>
+          <select id="url-select" class="url-select" aria-label="Select tested URL"></select>
         </div>
 
-        <div class="micro-card" id="micro-card"></div>
+        <div class="micro-sheet" id="micro-card"></div>
       </div>
     </section>
 
-    <section id="methodology">
+    <!-- Editorial Methodology & Reproducibility -->
+    <section id="methodology" class="band band-alt">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <h2>Methodology, Technical Edge Cases &amp; Disclosure</h2>
-            <p>100% white-hat open corpus, exact DOM-stripped tokenization, zero CAPTCHA targets, fully reproducible on GitHub.</p>
+            <div class="sec-num">Specification 04</div>
+            <h2>Methodology, Edge Cases &amp; Disclosure</h2>
+            <p>Open corpus, deterministic ground-truth DOM stripping, zero CAPTCHA targets, and MIT-licensed reproducibility.</p>
           </div>
         </div>
 
-        <div class="method-grid">
-          <div class="method-card">
-            <h3>1. Exact Ground Truth &amp; Zero-Double-Count Noise Tax</h3>
-            <ul>
-              <li>Each of the 28 open URLs is rendered in headless Chrome; boilerplate DOM elements (<code>nav</code>, <code>aside</code>, <code>header</code>, <code>footer</code>, <code>.navbox</code>, <code>.toc</code>) are stripped before computing exact <code>o200k_base</code> reference tokens.</li>
-              <li><strong>Pass Criteria (Anti-Fake-200)</strong>: HTTP 2xx, no soft-block error banner, ≥40 tokens, and ≥50% recall of verified body-only prose anchors (matched after stripping inline Markdown links, backticks, and apostrophe variants).</li>
-              <li><strong>Garbage Token Tax %</strong> = <code>max(urlOverheadPct, navBoilerplateCharPct, excessOverMainPct)</code> capped at 99% — zero additive double-counting.</li>
-            </ul>
-          </div>
+        <div class="spec-grid">
+          <article class="spec-item">
+            <div class="spec-index">01</div>
+            <div>
+              <h3>Ground Truth &amp; Zero-Double-Count Noise Tax</h3>
+              <p>
+                Each of the 28 open URLs is rendered in headless Chrome; boilerplate DOM containers
+                (<code>nav</code>, <code>aside</code>, <code>header</code>, <code>footer</code>, <code>.navbox</code>, <code>.toc</code>)
+                are removed before computing exact <code>o200k_base</code> reference token counts.
+              </p>
+              <p>
+                <strong>Anti-Fake-200 Pass Criteria:</strong> HTTP 2xx, no soft-block banner, ≥40 tokens, and ≥50% recall of verified body-only prose anchors
+                (matched after stripping inline Markdown links, backticks, and apostrophe variants).
+                <strong>Garbage Token Tax %</strong> equals <code>max(urlOverheadPct, navBoilerplateCharPct, excessOverMainPct)</code> capped at 99%—never additively double-counted.
+              </p>
+            </div>
+          </article>
 
-          <div class="method-card">
-            <h3>2. Strict White-Hat Policy &amp; Rate-Limit Fairness</h3>
-            <ul>
-              <li><strong>Zero CAPTCHA / Anti-Bot Bypass</strong>: We deliberately exclude Cloudflare challenges, login-walled sites, and vendor-owned challenge sandboxes so results reflect legitimate AI Agent / RAG documentation, pricing, and open-web ingestion.</li>
-              <li><strong>Zero Artificial 429 Penalties</strong>: Every provider is paced below its published free-tier RPM cap (6.5s for Firecrawl 10 RPM, 3.3s for Jina 20 RPM keyless) and verified across 2 independent rounds (<code>max noise jitter ±1.6pp</code>).</li>
-            </ul>
-          </div>
+          <article class="spec-item">
+            <div class="spec-index">02</div>
+            <div>
+              <h3>White-Hat Scope &amp; Rate-Limit Fairness</h3>
+              <p>
+                <strong>Zero CAPTCHA / Anti-Bot Bypass:</strong> Cloudflare interstitials, login walls, and vendor-owned challenge sandboxes are deliberately excluded so scores reflect legitimate AI Agent / RAG documentation, SaaS pricing, and open-web ingestion.
+              </p>
+              <p>
+                <strong>Zero Artificial 429 Penalties:</strong> Every provider is paced below its published free-tier RPM limit (6.5s for Firecrawl 10 RPM; 3.3s for keyless Jina 20 RPM) and audited across 2 independent rounds (max noise jitter <code>±1.6pp</code>).
+              </p>
+            </div>
+          </article>
 
-          <div class="method-card">
-            <h3>3. Verified Non-Subjective Technical Edge Cases</h3>
-            <ul>
-              <li><strong>ZenRows</strong> (<code>js_render=true&amp;response_type=markdown</code>): 0.0% GFM pipe tables across all multi-column HTML tables + HTTP <code>400 REQS001</code> gateway block on <code>developers.cloudflare.com</code>, <code>blog.cloudflare.com</code>, and <code>toscrape.com</code>.</li>
-              <li><strong>Jina Reader</strong> (<code>r.jina.ai</code>): HTTP <code>403</code> on <code>arxiv.org/html</code> and <code>huggingface.co</code>; 35.0% raw URL syntax overhead.</li>
-              <li><strong>Tavily Extract</strong> (<code>basic</code>): HTTP <code>200</code> empty/stub payloads on <code>react.dev</code> (15 tokens) and <code>quotes.toscrape.com/js/</code> (0 tokens).</li>
-              <li><strong>Apify Crawler</strong> (<code>playwright:adaptive</code>): Dropped ~57% of SaaS pricing pages in R1 when <code>readableText</code> stripped pricing cards.</li>
-            </ul>
-          </div>
+          <article class="spec-item">
+            <div class="spec-index">03</div>
+            <div>
+              <h3>Verified Technical Failure Modes</h3>
+              <ul class="spec-list">
+                <li><strong>ZenRows</strong> (<code>js_render=true&amp;response_type=markdown</code>): 0.0% GFM pipe tables across all multi-column tables; HTTP <code>400 REQS001</code> gateway block on <code>developers.cloudflare.com</code>, <code>blog.cloudflare.com</code>, and <code>toscrape.com</code>.</li>
+                <li><strong>Jina Reader</strong> (<code>r.jina.ai</code>): HTTP <code>403</code> on <code>arxiv.org/html</code> and <code>huggingface.co</code>; 35.0% raw URL syntax overhead inflating token volume.</li>
+                <li><strong>Tavily Extract</strong> (<code>basic</code>): Silent HTTP <code>200</code> empty/stub bodies on <code>react.dev</code> (15 tokens) and <code>quotes.toscrape.com/js/</code> (0 tokens).</li>
+                <li><strong>Apify Crawler</strong> (<code>playwright:adaptive</code>): Dropped ~57% of SaaS pricing pages in R1 when <code>readableText</code> stripped pricing grids.</li>
+              </ul>
+            </div>
+          </article>
 
-          <div class="method-card">
-            <h3>4. Open Source, Corrections &amp; FTC Disclosure</h3>
-            <ul>
-              <li><strong>Reproduce &amp; Dispute</strong>: Full code, corpus, tests, and JSON dataset are MIT-licensed at <a href="https://github.com/rz-apiflow-studio/mdbench" target="_blank" rel="noopener">github.com/rz-apiflow-studio/mdbench</a>. API maintainers who believe a flag or tier should be updated can open a GitHub Issue or PR.</li>
-              <li><strong>Affiliate &amp; Sponsorship Disclosure</strong>: Some outbound links to API providers may be affiliate links that fund weekly automated re-runs at zero extra cost to readers. Rankings are 100% automated from reproducible scripts — vendors cannot pay to alter benchmark scores.</li>
-            </ul>
-          </div>
+          <article class="spec-item">
+            <div class="spec-index">04</div>
+            <div>
+              <h3>Reproducibility, Corrections &amp; FTC Disclosure</h3>
+              <p>
+                Full benchmark harness, 28-URL corpus, unit tests, and raw telemetry JSON are MIT-licensed at
+                <a href="https://github.com/rz-apiflow-studio/mdbench" target="_blank" rel="noopener">github.com/rz-apiflow-studio/mdbench</a>.
+                Vendors or engineers who believe a flag, endpoint, or pricing tier changed may open a GitHub Issue or PR for the next scheduled run.
+              </p>
+              <pre class="code-box"><code>git clone https://github.com/rz-apiflow-studio/mdbench.git
+cd mdbench &amp;&amp; npm install &amp;&amp; npm test</code></pre>
+              <p class="disclosure-note">
+                <strong>Affiliate Disclosure:</strong> Some outbound provider links (marked ↗) may be affiliate links that fund automated re-runs at no extra cost to readers. Scores are generated 100% deterministically by open-source scripts; no vendor can pay to alter rankings.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <div>MDBench · Independent Open-Source Web-to-Markdown Telemetry · Updated Dec 19, 2026</div>
+  <footer class="colophon">
+    <div class="wrap colophon-inner">
       <div>
-        <a href="https://github.com/rz-apiflow-studio/mdbench" target="_blank" rel="noopener">GitHub Repo</a> ·
-        <a href="https://github.com/rz-apiflow-studio/mdbench/issues" target="_blank" rel="noopener">Report Issue / Vendor Dispute</a> ·
+        <strong>MDBench</strong> · Independent Open-Source Web-to-Markdown Telemetry · Dataset v1.0 (Dec 19, 2026)
+      </div>
+      <div class="colophon-links">
+        <a href="https://github.com/rz-apiflow-studio/mdbench" target="_blank" rel="noopener">GitHub (MIT)</a>
+        <a href="https://github.com/rz-apiflow-studio/mdbench/issues" target="_blank" rel="noopener">Vendor Dispute / Issue</a>
         <a href="./data/benchmark.json">Raw JSON</a>
       </div>
     </div>
   </footer>
+
+  <div class="svg-tooltip" id="svg-tooltip" role="tooltip" hidden></div>
 
   <script src="./app.js" defer></script>
 </body>
